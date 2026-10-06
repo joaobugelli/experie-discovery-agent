@@ -1,0 +1,14 @@
+{
+  "id": "gastronomia-sp-v1",
+  "title": "Descoberta de Hábitos de Jantar Fora em São Paulo",
+  "hypothesis": "Pessoas deixam de explorar novos restaurantes por medo do risco de frustração (conta alta, comida medíocre, fila) e acabam repetindo por comodismo os mesmos 2 ou 3 lugares conhecidos, mesmo tendo vontade de descobrir lugares novos.",
+  "methodology": "the-mom-test",
+  "persona": "experie-urban",
+  "context": "dining-out-sp",
+  "goals": "dining-habits-v1",
+  "max_turns": 8,
+  "contact_capture": {
+    "enabled": true,
+    "prompt": "Se você quiser acompanhar os próximos passos do Experiê e nos ajudar a valorizar os restaurantes e a cultura local de São Paulo, você toparia deixar seu e-mail ou WhatsApp?"
+  }
+}
