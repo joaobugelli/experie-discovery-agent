@@ -2,7 +2,7 @@
   "hash_code": "demo-test",
   "campaign_name": "Teste Piloto - Calibração Interna",
   "target_audience_description": "Moradores de São Paulo, faixa de 25 a 40 anos, com rotina agitada na semana e costume de frequentar restaurantes, cafeterias e bares.",
-  "research_id": "gastronomia-sp-v1",
+  "research_id": "research-problem-validation-v1",
   "show_onboarding": true,
   "active": true
 }

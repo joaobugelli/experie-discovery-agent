@@ -1,0 +1,35 @@
+{
+  "name": "experie-discovery-agent",
+  "version": "0.1.0",
+  "description": "Agente conversacional autônomo de Customer Discovery para o Experiê",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "adk": "adk",
+    "adk:web": "adk web agent.ts",
+    "start": "tsx src/index.ts"
+  },
+  "keywords": [
+    "discovery",
+    "the-mom-test",
+    "google-adk",
+    "gemini",
+    "ai-agent"
+  ],
+  "author": "Experiê",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@google/adk": "^2.2.0",
+    "@google/adk-devtools": "^2.2.0",
+    "dotenv": "^18.0.5",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  }
+}

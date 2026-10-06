@@ -5,19 +5,22 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 ---
 
 ## Fase 1 — Motor do Agente & Calibração (Google ADK & "The Mom Test")
-- [ ] Inicializar ambiente de desenvolvimento (Node.js, TypeScript strict) e configurar credenciais (`GEMINI_API_KEY`).
+> **Especificação da feature:** [`specs/features/2026-10-05-agent-engine-calibration/`](./features/2026-10-05-agent-engine-calibration/requirements.md) (Concluído)
+
+- [x] Inicializar ambiente de desenvolvimento (Node.js, TypeScript strict) e configurar credenciais (`GEMINI_API_KEY`, `.env.example`, `.gitignore`).
 - [x] Criar os arquivos modulares base em Markdown:
   - `config/templates/system-prompt.md` (template mestre com papel de discovery);
-  - `config/methodologies/the-mom-test.md` (regras estritas, perguntas de fatos passados, vetos a validação de ideias);
-  - `config/personas/experie-urban.md` (tom de voz paulistano, acolhedor e colaborativo);
-  - `config/contexts/dining-out-sp.md` (dinâmica de saída, restaurantes e decisão em SP);
-  - `config/goals/dining-habits-v1.md` (metas investigativas detalhadas, exemplos de perguntas e critérios de satisfação).
-- [ ] Criar o schema e loader de pesquisas (`Researches`) com validação via **Zod** (compondo os 4 Markdowns dinamicamente no template mestre).
-- [x] Criar o 1º manifesto de pesquisa (`config/researches/gastronomia-sp-v1.json`) com a hipótese de discovery de São Paulo.
+  - `config/goals/goals-mvp-v1.md` (metas investigativas detalhadas, exemplos de perguntas e critérios de satisfação);
+  - `config/hypotheses/hypotheses-mvp-v1.md` (hipótese central e premissas a testar);
+  - `config/contexts/context-mvp-v1.md` (dinâmica de saída, restaurantes e decisão em SP);
+  - `config/methodologies/metodologia-the-mom-test.md` (regras estritas, perguntas de fatos passados, vetos a validação de ideias);
+  - `config/personas/experie-brand-voice.md` (tom de voz paulistano, acolhedor e colaborativo).
+- [x] Criar o schema e loader de pesquisas (`Researches`) com validação via **Zod** (compondo os 5 Markdowns dinamicamente no template mestre).
+- [x] Criar o 1º manifesto de pesquisa (`config/researches/research-problem-validation-v1.json`) com a hipótese de discovery de São Paulo.
 - [x] Criar a estrutura de campanhas (`config/campaigns/demo-test.json`) com hash pública opaca, `campaign_name`, `target_audience_description` e `show_onboarding`.
-- [ ] Configurar agente com **Google ADK (Agent Development Kit)** e modelo Gemini (`gemini-1.5-flash` / `gemini-2.0-flash`).
-- [ ] Configurar tool calling para encerramento de sessão (`conclude_interview`).
-- [ ] Subir e rodar o **ADK Web** (`adk web`) para disponibilizar a interface visual de chat local para você testar, conversar com o agente e calibrar o tom e as perguntas do Mom Test até a aprovação.
+- [x] Configurar agente com **Google ADK (Agent Development Kit)** e modelo Gemini (`gemini-3.1-flash-lite`).
+- [x] Configurar tool calling para registro de metas (`record_goal_progress`) e encerramento de sessão (`conclude_interview`).
+- [x] Subir e rodar o **ADK Web** (`adk web`) para disponibilizar a interface visual de chat local para testar, conversar com o agente e calibrar o tom e as perguntas do Mom Test até a aprovação.
 - [ ] Configurar observabilidade com **Langfuse** para analisar traces, respostas e avaliar a qualidade das perguntas.
 
 ## Fase 2 — Fundação Fullstack & Persistência (Supabase)
