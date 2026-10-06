@@ -37,12 +37,12 @@ A interface gráfica de usuário (frontend/chat visual) fica explicitamente rese
 ## Restrições e Decisões Técnicas
 
 1. **Framework Backend:** Next.js (App Router, Node.js runtime) na raiz do projeto, expondo rotas em src/app/api/chat/route.ts.
-2. **Motor de IA em Produção:** Vercel AI SDK (i e @ai-sdk/google) com modelo gemini-1.5-flash / gemini-2.0-flash ou Google GenAI SDK.
+2. **Motor de IA em Produção:** Google Gemini com o modelo calibrado `gemini-3.1-flash-lite` (via @google/genai ou @ai-sdk/google).
 3. **Banco de Dados & Acesso:** Supabase (PostgreSQL gerenciado) acessado via cliente oficial @supabase/supabase-js.
 4. **Isolamento em Camadas (Repository Pattern):**
    - ConfigRepository: Interface existente com implementação SupabaseConfigRepository (com fallback ou seed para arquivos locais em config/).
    - SessionRepository: Interface para controle de sessões, mensagens, metas e leads.
-5. **Observabilidade:** Langfuse SDK (langfuse) ou integração Langfuse via callbacks/OpenTelemetry do AI SDK.
+5. **Observabilidade:** **Langfuse Cloud (Free Tier)** integrado via API e SDK oficial (langfuse), utilizando credenciais de ambiente (LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL).
 
 ---
 
