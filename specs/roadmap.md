@@ -23,6 +23,7 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 - [x] Subir e rodar o **ADK Web** (`adk web`) para disponibilizar a interface visual de chat local para testar, conversar com o agente e calibrar o tom e as perguntas do Mom Test até a aprovação.
 
 ## Fase 2 — Fundação Fullstack, Persistência (Supabase) & Observabilidade (Langfuse)
+> **Especificação da feature:** [`specs/features/2026-10-06-fullstack-foundation-supabase-langfuse/`](./features/2026-10-06-fullstack-foundation-supabase-langfuse/requirements.md) (Em andamento)
 - [ ] Refatoração/Alinhamento de Schemas da Fase 1:
   - Mover o controle de onboarding (`show_onboarding` e `onboarding_config`) de `Campaign` para `Research`.
   - Atualizar os schemas Zod e arquivos de configuração locais em `config/researches/` e `config/campaigns/`.
