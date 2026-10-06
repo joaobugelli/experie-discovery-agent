@@ -48,18 +48,23 @@ O System Prompt final é compilado a partir de um documento Markdown estruturado
 - **Hashes Opacas:** Para evitar que o respondente deduza em qual grupo de pesquisa foi classificado (evitando viés de resposta), as URLs e QR Codes usam hashes opacas (ex: `experie.app/c/k8m2p9`) geradas com `nanoid`.
 - **Contexto Oculto:** O agente recebe a `target_audience_description` apenas como nota interna de ambientação, proibido de revelar o rótulo do segmento ao entrevistado.
 - **Modelagem Relacional (Supabase):**
-  - `researches`: Cadastro de pesquisas (`id`, `title`, `hypothesis`, `methodology_ref`, `persona_ref`, `context_ref`, `goals_ref`, `max_turns`, `contact_capture`, `created_at`).
-  - `campaigns`: Cadastro de campanhas (`id`, `hash_code`, `campaign_name`, `target_audience_description`, `research_id`, `show_onboarding`, `active`, `created_at`).
-  - `sessions`: Registro de cada acesso (`id`, `campaign_id`, `research_id`, `started_at`, `completed_at`, `status`, `user_metadata`).
-  - `messages`: Histórico da conversa (`id`, `session_id`, `role`, `content`, `audio_url`, `created_at`).
+  - `researches`: Cadastro de pesquisas (`id`, `title`, `hypothesis_ref`, `methodology_ref`, `persona_ref`, `context_ref`, `goals_ref`, `max_turns`, `show_onboarding`, `onboarding_config`, `contact_capture`, `active`, `created_at`).
+  - `campaigns`: Cadastro de campanhas/mídias físicas (`id`, `hash_code`, `campaign_name`, `target_audience_description`, `research_id`, `active`, `created_at`).
+  - `sessions`: Registro de cada entrevista/acesso (`session_id`, `campaign_id`, `research_id`, `started_at`, `completed_at`, `status`, `current_turn`, `interview_summary`, `metadata`).
+  - `messages`: Histórico da conversa (`id`, `session_id`, `role`, `content`, `turn_number`, `audio_url`, `trace_id`, `created_at`).
+  - `session_goals`: Metas investigativas alcançadas no Mom Test (`id`, `session_id`, `goal_id`, `status`, `evidence`, `recorded_at`).
   - `leads`: Contatos opcionais coletados no fim (`id`, `session_id`, `contact_type`, `contact_value`, `consent`, `created_at`).
 
-### 2.4 Frontend e Experiência do Respondente (Mobile-First)
-- **Onboarding Opcional de Tela Única:** Controlado pela flag `show_onboarding` da campanha, permitindo testes A/B entre landing calorosa de 1 clique ou entrada imediata no chat.
+### 2.4 Observabilidade de IA e Traces (Langfuse)
+- **Tracing por Sessão:** O `session_id` da entrevista é passado diretamente como `sessionId` no Langfuse, unificando a linha do tempo de todos os turnos de um respondente.
+- **Rastreabilidade de Mensagens:** Para cada turno gerado pela LLM, o identificador do run (`trace_id`) é persistido na tabela `messages`, permitindo auditar o prompt exato, latência, tokens consumidos e tool calls de qualquer resposta.
+
+### 2.5 Frontend e Experiência do Respondente (Mobile-First)
+- **Onboarding Opcional de Tela Única:** Controlado pela flag `show_onboarding` e `onboarding_config` da pesquisa, preparando o respondente antes de iniciar o chat.
 - **Interação Híbrida (Texto e Áudio):** O respondente pode alternar naturalmente entre digitação e botão de gravação de áudio no celular (`MediaRecorder`).
 - **Transcrição Multimodal:** O áudio é transcrito via Gemini e inserido no histórico como texto, garantindo que o agente processe contexto leve e veloz.
 
-### 2.5 Qualidade e Padrões de Engenharia
+### 2.6 Qualidade e Padrões de Engenharia
 - **TypeScript strict mode:** Contratos tipados de ponta a ponta.
 - **Validação com Zod:** Validação em runtime de todos os arquivos de configuração (`Researches`, `Campaigns`) e payloads de API.
-- **Isolamento de Repositório (*Repository Pattern*):** Interface `ResearchRepository` desacoplada: implementação em arquivos locais na Fase 1 e migração transparente para Supabase na Fase 2.
+- **Isolamento de Repositório (*Repository Pattern*):** Interface `ConfigRepository` desacoplada: implementação em arquivos locais na Fase 1 e migração transparente para Supabase na Fase 2.
