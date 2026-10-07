@@ -45,7 +45,7 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 ## Fase 3 — Experiência do Respondente (Mobile-First) & Ambientes de Dev
 > **Especificação da feature:** [`specs/features/2026-10-06-respondent-experience-mobile-first/`](./features/2026-10-06-respondent-experience-mobile-first/requirements.md) (Em planejamento)
 
-- [ ] **Configuração do Supabase (Ambiente de Dev):**
+- [x] **Configuração do Supabase (Ambiente de Dev):**
   - Criar projeto de desenvolvimento no Supabase Cloud.
   - Aplicar migration inicial (`supabase/migrations/20261006000000_initial_schema.sql`).
   - Criar script de seed (`npm run db:seed`) para popular a pesquisa inicial e campanha demo (`demo-test`).
