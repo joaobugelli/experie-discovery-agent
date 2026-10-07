@@ -1,4 +1,6 @@
-﻿import { Langfuse } from 'langfuse';
+import { NodeSDK } from '@opentelemetry/sdk-node';
+import { LangfuseSpanProcessor } from '@langfuse/otel';
+import { startObservation, propagateAttributes } from '@langfuse/tracing';
 
 export interface TelemetryConfig {
   publicKey?: string;
@@ -30,81 +32,101 @@ export interface EndTurnTraceInput {
 }
 
 export class TelemetryService {
-  private client: Langfuse | null = null;
+  private processor: LangfuseSpanProcessor | null = null;
+  private sdk: NodeSDK | null = null;
   private isEnabled: boolean;
+  private activeSpans: Map<string, ReturnType<typeof startObservation>> = new Map();
 
   constructor(config?: TelemetryConfig) {
     const publicKey = config?.publicKey ?? process.env.LANGFUSE_PUBLIC_KEY;
     const secretKey = config?.secretKey ?? process.env.LANGFUSE_SECRET_KEY;
-    const baseUrl = config?.baseUrl ?? process.env.LANGFUSE_BASE_URL ?? 'https://cloud.langfuse.com';
+    const baseUrl = config?.baseUrl ?? process.env.LANGFUSE_BASE_URL ?? 'https://us.cloud.langfuse.com';
     const enabled = config?.enabled ?? Boolean(publicKey && secretKey);
 
     this.isEnabled = enabled;
 
     if (enabled && publicKey && secretKey) {
-      this.client = new Langfuse({
+      this.processor = new LangfuseSpanProcessor({
         publicKey,
         secretKey,
         baseUrl,
+        exportMode: 'immediate',
       });
+
+      this.sdk = new NodeSDK({
+        spanProcessors: [this.processor],
+      });
+      this.sdk.start();
     }
   }
 
   isTelemetryEnabled(): boolean {
-    return this.isEnabled && this.client !== null;
+    return this.isEnabled && this.processor !== null;
   }
 
   startTurnTrace(input: StartTurnTraceInput): { traceId: string } {
-    if (!this.client) {
-      // Se telemetria estiver desligada em testes locais, gera um identificador sintético
+    if (!this.processor) {
       return { traceId: `mock-trace-${input.sessionId}-${input.turnNumber}` };
     }
 
-    const trace = this.client.trace({
-      name: `interview-turn-${input.turnNumber}`,
-      sessionId: input.sessionId,
-      metadata: {
-        research_id: input.researchId,
-        campaign_id: input.campaignId ?? null,
-        turn_number: input.turnNumber,
-        ...(input.metadata ?? {}),
-      },
-      input: {
-        message: input.userMessage,
-      },
-    });
+    let traceId = `trace-${Date.now()}`;
 
-    return { traceId: trace.id };
+    // Cria o span da observação utilizando propagateAttributes para injetar sessionId e metadata no contexto
+    propagateAttributes(
+      {
+        sessionId: input.sessionId,
+        metadata: {
+          research_id: input.researchId,
+          campaign_id: input.campaignId || '',
+          turn_number: String(input.turnNumber),
+          ...(input.metadata
+            ? Object.fromEntries(
+                Object.entries(input.metadata).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)])
+              )
+            : {}),
+        },
+      },
+      () => {
+        const span = startObservation(`interview-turn-${input.turnNumber}`, {
+          input: { message: input.userMessage },
+        });
+
+        traceId = span.traceId || traceId;
+        this.activeSpans.set(traceId, span);
+      }
+    );
+
+    return { traceId };
   }
 
   async endTurnTrace(input: EndTurnTraceInput): Promise<void> {
-    if (!this.client) {
+    if (!this.processor) {
       return;
     }
 
-    const trace = this.client.trace({ id: input.traceId });
+    const span = this.activeSpans.get(input.traceId);
+    if (span) {
+      span.update({
+        output: { response: input.agentResponse },
+        metadata: {
+          model: input.model,
+          tokens: input.usage,
+          tools_called: input.toolsCalled ?? [],
+        },
+      });
+      span.end();
+      this.activeSpans.delete(input.traceId);
+    }
 
-    trace.generation({
-      name: 'gemini-generation',
-      model: input.model,
-      input: input.systemPrompt,
-      output: input.agentResponse,
-      usage: {
-        input: input.usage?.inputTokens,
-        output: input.usage?.outputTokens,
-        total: input.usage?.totalTokens,
-      },
-      metadata: {
-        tools_called: input.toolsCalled ?? [],
-      },
-    });
-
-    await this.client.flushAsync();
+    await this.processor.forceFlush();
   }
 
   async shutdown(): Promise<void> {
-    if (this.client) {
-      await this.client.shutdownAsync();
+    if (this.processor) {
+      await this.processor.forceFlush();
+    }
+    if (this.sdk) {
+      await this.sdk.shutdown();
     }
   }
 }
