@@ -8,6 +8,7 @@ export const ChatPayloadSchema = z.object({
   hash_code: z.string().optional(),
   research_id: z.string().optional(),
   message: z.string().min(1, 'A mensagem não pode ser vazia.'),
+  trace_id: z.string().optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
@@ -77,6 +78,7 @@ export class ChatService {
       role: 'user',
       content: validated.message,
       turn_number: currentTurn,
+      trace_id: validated.trace_id ?? null,
     });
 
     // 2. Compila o System Prompt com o estado atual de turnos

@@ -84,21 +84,7 @@ async function main() {
     console.log('⏳ Gravando mensagem no Supabase e pensando...');
     const startTime = Date.now();
 
-    // 1. Grava mensagem do usuário no Supabase
-    await sessionRepo.addMessage({
-      session_id: session.session_id,
-      role: 'user',
-      content: trimmed,
-      turn_number: currentTurn,
-    });
-
-    // 2. Compila o prompt do sistema com o pacing do turno
-    const systemPrompt = await promptCompiler.compile(research, {
-      currentTurn,
-      maxTurns: research.max_turns,
-    });
-
-    // 3. Inicia o Trace no Langfuse vinculado à sessão
+    // 1. Inicia o Trace no Langfuse vinculado à sessão e ao turno
     const { traceId } = telemetry.startTurnTrace({
       sessionId: session.session_id,
       turnNumber: currentTurn,
@@ -109,6 +95,21 @@ async function main() {
         current_turn: currentTurn,
         max_turns: research.max_turns,
       },
+    });
+
+    // 2. Grava mensagem do usuário no Supabase JÁ vinculada ao trace_id
+    await sessionRepo.addMessage({
+      session_id: session.session_id,
+      role: 'user',
+      content: trimmed,
+      turn_number: currentTurn,
+      trace_id: traceId,
+    });
+
+    // 3. Compila o prompt do sistema com o pacing do turno
+    const systemPrompt = await promptCompiler.compile(research, {
+      currentTurn,
+      maxTurns: research.max_turns,
     });
 
     // 4. Carrega o histórico da conversa do Supabase
