@@ -1,4 +1,4 @@
-﻿import {
+import {
   CreateSessionInput,
   Lead,
   Message,
@@ -6,7 +6,7 @@
   SessionGoal,
   SessionRepository,
   SessionStatus,
-} from './session-repository.js';
+} from './session-repository';
 
 export class InMemorySessionRepository implements SessionRepository {
   private sessions = new Map<string, Session>();

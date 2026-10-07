@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { Campaign, CampaignSchema, Research, ResearchSchema } from '../types/schemas.js';
+import { Campaign, CampaignSchema, Research, ResearchSchema } from '../types/schemas';
 
 export type MarkdownCategory =
   | 'methodologies'

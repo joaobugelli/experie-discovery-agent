@@ -1,5 +1,5 @@
-﻿import { ConfigRepository } from '../repositories/config-repository.js';
-import { Campaign, Research } from '../types/schemas.js';
+import { ConfigRepository } from '../repositories/config-repository';
+import { Campaign, Research } from '../types/schemas';
 
 export interface ResearchSeedData {
   researches: Array<{

@@ -1,4 +1,4 @@
-﻿import { SupabaseClient } from '@supabase/supabase-js';
+import { SupabaseClient } from '@supabase/supabase-js';
 import {
   CreateSessionInput,
   Lead,
@@ -7,7 +7,7 @@ import {
   SessionGoal,
   SessionRepository,
   SessionStatus,
-} from './session-repository.js';
+} from './session-repository';
 
 export class SupabaseSessionRepository implements SessionRepository {
   constructor(private client: SupabaseClient) {}

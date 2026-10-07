@@ -43,7 +43,7 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Métricas de latência, tokens e custos por campanha e pesquisa.
 
 ## Fase 3 — Experiência do Respondente (Mobile-First) & Ambientes de Dev
-> **Especificação da feature:** [`specs/features/2026-10-06-respondent-experience-mobile-first/`](./features/2026-10-06-respondent-experience-mobile-first/requirements.md) (Em planejamento)
+> **Especificação da feature:** [`specs/features/2026-10-06-respondent-experience-mobile-first/`](./features/2026-10-06-respondent-experience-mobile-first/requirements.md) (Concluído)
 
 - [x] **Configuração do Supabase (Ambiente de Dev):**
   - Criar projeto de desenvolvimento no Supabase Cloud.
@@ -54,16 +54,16 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Criar conta e projeto no Langfuse Cloud (`cloud.langfuse.com`).
   - Obter API Keys (Public, Secret e Host) e configurar no `.env`.
   - Validar envio e visualização de traces com metadados de sessão e campanha.
-- [ ] **Roteamento de Acesso e Resolução de Campanha:**
+- [x] **Roteamento de Acesso e Resolução de Campanha:**
   - Suporte a rota de campanha `/c/[hash]` (URL limpa para QR Code) com fallback/redirecionamento para `/?c=[hash]`.
   - Validação da campanha via banco de dados e recuperação do manifesto de pesquisa associado.
-- [ ] **Tela de Onboarding Acolhedora:**
+- [x] **Tela de Onboarding Acolhedora:**
   - Apresentação contextualizada do Experiê e do propósito do bate-papo (~3 min, sem respostas certas/erradas).
   - Respeitar a flag `show_onboarding`: se `false`, abrir o chat diretamente com transição/loading suave.
-- [ ] **Interface de Chat Mobile-First:**
+- [x] **Interface de Chat Mobile-First:**
   - Layout minimalista em Tailwind CSS, safe areas para mobile, balões de conversa e auto-scroll.
   - Streaming de resposta em tempo real e indicador de digitação (*typing indicator*).
-- [ ] **Fluxo de Encerramento e Captura de Contato:**
+- [x] **Fluxo de Encerramento e Captura de Contato:**
   - Bloqueio de novos inputs ao concluir a entrevista (`conclude_interview` ou `max_turns`).
   - Card empático de agradecimento e formulário voluntário de contato (e-mail / WhatsApp + opt-in) gravando na tabela `leads`.
 

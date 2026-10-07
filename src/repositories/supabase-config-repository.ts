@@ -1,6 +1,6 @@
-﻿import { SupabaseClient } from '@supabase/supabase-js';
-import { Campaign, CampaignSchema, Research, ResearchSchema } from '../types/schemas.js';
-import { ConfigRepository, MarkdownCategory } from './config-repository.js';
+import { SupabaseClient } from '@supabase/supabase-js';
+import { Campaign, CampaignSchema, Research, ResearchSchema } from '../types/schemas';
+import { ConfigRepository, MarkdownCategory } from './config-repository';
 
 export class SupabaseConfigRepository implements ConfigRepository {
   constructor(
@@ -38,6 +38,7 @@ export class SupabaseConfigRepository implements ConfigRepository {
       show_onboarding: data.show_onboarding,
       onboarding_config: data.onboarding_config ?? undefined,
       contact_capture: data.contact_capture,
+      active: data.active,
     });
   }
 
@@ -60,6 +61,7 @@ export class SupabaseConfigRepository implements ConfigRepository {
     }
 
     return CampaignSchema.parse({
+      id: data.id,
       hash_code: data.hash_code,
       campaign_name: data.campaign_name,
       target_audience_description: data.target_audience_description,

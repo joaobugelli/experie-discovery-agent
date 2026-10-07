@@ -1,8 +1,8 @@
 import { Gemini, LlmAgent } from '@google/adk';
 import dotenv from 'dotenv';
-import { LocalFileConfigRepository } from './repositories/config-repository.js';
-import { CompilePromptOptions, PromptCompiler } from './services/prompt-compiler.js';
-import { concludeInterviewTool, recordGoalProgressTool } from './tools/discovery-tools.js';
+import { LocalFileConfigRepository } from './repositories/config-repository';
+import { CompilePromptOptions, PromptCompiler } from './services/prompt-compiler';
+import { concludeInterviewTool, recordGoalProgressTool } from './tools/discovery-tools';
 
 dotenv.config();
 

@@ -25,11 +25,13 @@ export const ResearchSchema = z.object({
   show_onboarding: z.boolean().default(true),
   onboarding_config: OnboardingConfigSchema.optional(),
   contact_capture: ContactCaptureSchema,
+  active: z.boolean().default(true),
 });
 
 export type Research = z.infer<typeof ResearchSchema>;
 
 export const CampaignSchema = z.object({
+  id: z.string().optional(),
   hash_code: z.string().min(1, 'Hash code da campanha é obrigatório.'),
   campaign_name: z.string().min(1, 'Nome da campanha é obrigatório.'),
   target_audience_description: z.string().min(1, 'Descrição do público-alvo é obrigatória.'),

@@ -142,8 +142,8 @@ async function main() {
       systemPrompt,
       agentResponse,
       usage: {
-        inputTokens: usage?.promptTokens,
-        outputTokens: usage?.completionTokens,
+        inputTokens: usage?.inputTokens,
+        outputTokens: usage?.outputTokens,
         totalTokens: usage?.totalTokens,
       },
     });

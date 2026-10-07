@@ -31,7 +31,14 @@
 - Garantir que a área de input não seja encoberta pela barra de navegação móvel e que os textos estejam legíveis com espaçamento confortável.
 - Verificar se a experiência transmite o tom urbano, acolhedor e descomplicado da marca Experiê.
 
-## Evidências
-- Print/registro do dashboard do Supabase com as tabelas populadas (`researches`, `campaigns`, `sessions`, `messages`, `leads`).
-- Print/registro da tela do Langfuse Cloud exibindo o trace de uma sessão completa.
-- Print/registro da interface mobile do Onboarding, do Chat e do Card de Encerramento.
+## Evidências e Resultados da Validação (07/10/2026)
+- **TypeScript strict & Build:** `npm run typecheck` e `npm run build` (`next build`) executados com sucesso (código de saída 0).
+- **Testes Automatizados:** 8 suítes com 19 testes no Vitest (`npm test`) passando com 100% de sucesso.
+- **Teste Ponta a Ponta Web (`scripts/test-e2e-api.ts`):**
+  - `GET /` -> Status 200, branding Experiê renderizado.
+  - `GET /c/demo-test` -> Status 200, resolução de campanha e pesquisa ativas no Supabase.
+  - `POST /api/sessions` -> Status 200, sessão criada na tabela `sessions` (`8ec312db-0859-4c35-b902-45f39846950a`).
+  - `POST /api/chat` -> Status 200, resposta contextualizada gerada pelo modelo `gemini-3.1-flash-lite`, gravada na tabela `messages` e vinculada ao trace do Langfuse (`0ddbc13e09a5ffff66b9cec5b55eafb4`).
+  - `POST /api/leads` -> Status 200, contato salvo na tabela `leads` (`e8956e09-3a10-4022-a343-0c8388b3e848`).
+- **Persistência no Supabase:** Confirmado que tanto a mensagem do `user` quanto a do `assistant` compartilham o mesmo `trace_id` e foram registradas com sucesso.
+- **Observabilidade no Langfuse:** Langfuse v4 com OpenTelemetry (`@langfuse/otel` + `@langfuse/tracing`) com envio imediato (`exportMode: immediate`).

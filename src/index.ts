@@ -1,11 +1,11 @@
-export * from './types/schemas.js';
-export * from './repositories/config-repository.js';
-export * from './services/prompt-compiler.js';
-export * from './tools/discovery-tools.js';
-export * from './agent.js';
+export * from './types/schemas';
+export * from './repositories/config-repository';
+export * from './services/prompt-compiler';
+export * from './tools/discovery-tools';
+export * from './agent';
 
-import { LocalFileConfigRepository } from './repositories/config-repository.js';
-import { PromptCompiler } from './services/prompt-compiler.js';
+import { LocalFileConfigRepository } from './repositories/config-repository';
+import { PromptCompiler } from './services/prompt-compiler';
 
 async function main() {
   console.log('--- Experie Discovery Agent ---');

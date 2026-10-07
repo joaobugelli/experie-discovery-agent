@@ -1,5 +1,5 @@
-import { ConfigRepository } from '../repositories/config-repository.js';
-import { Research } from '../types/schemas.js';
+import { ConfigRepository } from '../repositories/config-repository';
+import { Research } from '../types/schemas';
 
 export interface CompilePromptOptions {
   currentTurn?: number;

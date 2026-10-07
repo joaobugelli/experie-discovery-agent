@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { ConfigRepository } from '../repositories/config-repository.js';
-import { SessionRepository } from '../repositories/session-repository.js';
-import { PromptCompiler } from './prompt-compiler.js';
+import { ConfigRepository } from '../repositories/config-repository';
+import { SessionRepository } from '../repositories/session-repository';
+import { PromptCompiler } from './prompt-compiler';
 
 export const ChatPayloadSchema = z.object({
   session_id: z.string().optional(),

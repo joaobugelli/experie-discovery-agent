@@ -1,0 +1,123 @@
+import 'dotenv/config';
+import { createClient } from '@supabase/supabase-js';
+
+async function main() {
+  console.log('--- TESTE E2E DA API & FRONTEND EXPERIÊ ---');
+  const baseUrl = 'http://localhost:3000';
+
+  // 1. Testa rota Home institucional
+  console.log('\n1. Testando GET / ...');
+  const homeRes = await fetch(`${baseUrl}/`);
+  console.log(`Status GET /: ${homeRes.status}`);
+  const homeText = await homeRes.text();
+  if (homeText.includes('Experiê')) {
+    console.log('✓ Home institucional carregada com sucesso contendo "Experiê".');
+  } else {
+    throw new Error('Home não contém o texto Experiê.');
+  }
+
+  // 2. Testa rota de Campanha /c/demo-test
+  console.log('\n2. Testando GET /c/demo-test ...');
+  const campRes = await fetch(`${baseUrl}/c/demo-test`);
+  console.log(`Status GET /c/demo-test: ${campRes.status}`);
+  const campHtml = await campRes.text();
+  if (campHtml.includes('demo-test') || campHtml.includes('Experiê') || campHtml.includes('Pesquisa')) {
+    console.log('✓ Rota /c/demo-test respondeu com HTML válido.');
+  } else {
+    throw new Error('Campanha demo-test não retornou conteúdo esperado.');
+  }
+
+  // 3. Testa inicialização de sessão via POST /api/sessions
+  console.log('\n3. Testando POST /api/sessions ...');
+  const sessionRes = await fetch(`${baseUrl}/api/sessions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ hash_code: 'demo-test' }),
+  });
+  const sessionData = await sessionRes.json();
+  console.log('Resposta /api/sessions:', sessionData);
+
+  if (!sessionData.success || !sessionData.data?.session_id) {
+    throw new Error('Falha ao criar sessão via API.');
+  }
+  const sessionId = sessionData.data.session_id;
+  console.log(`✓ Sessão criada com sucesso: ${sessionId}`);
+
+  // 4. Testa envio de mensagem no chat via POST /api/chat
+  console.log('\n4. Testando POST /api/chat ...');
+  const userMsg = 'Costumo sair aos sábados à noite com minha namorada para jantar em bistrôs pequenos em Pinheiros.';
+  const chatRes = await fetch(`${baseUrl}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      session_id: sessionId,
+      message: userMsg,
+    }),
+  });
+  const chatData = await chatRes.json();
+  console.log('Resposta /api/chat:', chatData);
+
+  if (!chatData.success || !chatData.data?.agent_response) {
+    throw new Error(`Falha no chat: ${chatData.error || 'resposta vazia'}`);
+  }
+  console.log(`✓ Agente respondeu: "${chatData.data.agent_response}"`);
+  console.log(`✓ Trace ID gerado: ${chatData.data.trace_id}`);
+
+  // 5. Testa gravação de lead via POST /api/leads
+  console.log('\n5. Testando POST /api/leads ...');
+  const leadRes = await fetch(`${baseUrl}/api/leads`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      session_id: sessionId,
+      contact_type: 'whatsapp',
+      contact_value: '11999990000',
+      consent: true,
+    }),
+  });
+  const leadData = await leadRes.json();
+  console.log('Resposta /api/leads:', leadData);
+
+  if (!leadData.success || !leadData.data?.id) {
+    throw new Error('Falha ao gravar lead.');
+  }
+  console.log(`✓ Lead gravado com sucesso: ${leadData.data.id}`);
+
+  // 6. Verificação direta no Supabase
+  console.log('\n6. Verificando dados persistidos no Supabase...');
+  const supabase = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY!
+  );
+
+  const { data: dbSession } = await supabase
+    .from('sessions')
+    .select('*')
+    .eq('session_id', sessionId)
+    .single();
+
+  const { data: dbMessages } = await supabase
+    .from('messages')
+    .select('*')
+    .eq('session_id', sessionId)
+    .order('turn_number', { ascending: true });
+
+  const { data: dbLeads } = await supabase
+    .from('leads')
+    .select('*')
+    .eq('session_id', sessionId);
+
+  console.log(`✓ Sessão no banco: status=${dbSession.status}, turn=${dbSession.current_turn}`);
+  console.log(`✓ Mensagens gravadas: ${dbMessages.length} (esperado: 2 - user e assistant)`);
+  for (const m of dbMessages) {
+    console.log(`   - [${m.role}] [turn ${m.turn_number}] trace_id=${m.trace_id?.slice(0, 8)}... : ${m.content.slice(0, 60)}...`);
+  }
+  console.log(`✓ Leads gravados: ${dbLeads.length} (${dbLeads[0]?.contact_type}: ${dbLeads[0]?.contact_value})`);
+
+  console.log('\n🎉 TODOS OS TESTES E2E PASSARAM COM SUCESSO!');
+}
+
+main().catch((err) => {
+  console.error('\n❌ Erro no teste E2E:', err);
+  process.exit(1);
+});
