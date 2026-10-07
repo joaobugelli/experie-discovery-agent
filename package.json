@@ -21,13 +21,22 @@
   "author": "Experiê",
   "license": "UNLICENSED",
   "dependencies": {
+    "@ai-sdk/google": "^4.0.89",
     "@google/adk": "^2.2.0",
     "@google/adk-devtools": "^2.2.0",
+    "@supabase/supabase-js": "^2.117.2",
+    "ai": "^7.0.129",
     "dotenv": "^18.0.5",
+    "langfuse": "^3.39.2",
+    "next": "^16.4.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.0.3"

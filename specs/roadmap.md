@@ -23,20 +23,21 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 - [x] Subir e rodar o **ADK Web** (`adk web`) para disponibilizar a interface visual de chat local para testar, conversar com o agente e calibrar o tom e as perguntas do Mom Test até a aprovação.
 
 ## Fase 2 — Fundação Fullstack, Persistência (Supabase) & Observabilidade (Langfuse)
-- [ ] Refatoração/Alinhamento de Schemas da Fase 1:
+> **Especificação da feature:** [`specs/features/2026-10-06-fullstack-foundation-supabase-langfuse/`](./features/2026-10-06-fullstack-foundation-supabase-langfuse/requirements.md) (Concluído)
+- [x] Refatoração/Alinhamento de Schemas da Fase 1:
   - Mover o controle de onboarding (`show_onboarding` e `onboarding_config`) de `Campaign` para `Research`.
   - Atualizar os schemas Zod e arquivos de configuração locais em `config/researches/` e `config/campaigns/`.
-- [ ] Inicializar o projeto **Next.js** (App Router, Tailwind CSS, Lucide Icons).
-- [ ] Definir o schema relacional no **Supabase** via migrations SQL:
+- [x] Inicializar o projeto **Next.js** (App Router, Tailwind CSS, Lucide Icons).
+- [x] Definir o schema relacional no **Supabase** via migrations SQL:
   - `researches`: parâmetros do agente, limites de turno, flags e textos de onboarding, captura de contato.
   - `campaigns`: mídias/canais físicos (QR Code/link com hash opaca), `target_audience_description` e vínculo com `research_id`.
   - `sessions`: ciclo de vida de cada acesso (`session_id` como PK, `campaign_id`, `research_id`, status, metadata, `interview_summary`).
   - `messages`: histórico de mensagens (`id`, `session_id`, `role`, `content`, `turn_number`, `trace_id`).
   - `session_goals`: progresso e evidências das metas investigativas do Mom Test (`session_id`, `goal_id`, status, evidence).
   - `leads`: contatos voluntários pós-entrevista (`session_id`, `contact_type`, `contact_value`, `consent`).
-- [ ] Implementar a camada de repositório com Supabase (`SupabaseConfigRepository` e `SessionRepository`).
-- [ ] Conectar o motor do agente calibrado às rotas de API do Next.js (`/api/chat`) com Vercel AI SDK.
-- [ ] Integrar observabilidade com **Langfuse**:
+- [x] Implementar a camada de repositório com Supabase (`SupabaseConfigRepository` e `SessionRepository`).
+- [x] Conectar o motor do agente calibrado às rotas de API do Next.js (`/api/chat`) com Vercel AI SDK.
+- [x] Integrar observabilidade com **Langfuse**:
   - Tracing por sessão (`sessionId = session.session_id`).
   - Associação de `traceId` a cada mensagem do assistente gravada no Supabase.
   - Métricas de latência, tokens e custos por campanha e pesquisa.

@@ -21,6 +21,34 @@ describe('Zod Schemas', () => {
     const parsed = ResearchSchema.parse(validResearch);
     expect(parsed.id).toBe('research-problem-validation-v1');
     expect(parsed.max_turns).toBe(8);
+    expect(parsed.show_onboarding).toBe(true);
+  });
+
+  it('deve validar pesquisa com configuração detalhada de onboarding', () => {
+    const researchWithOnboarding = {
+      id: 'research-with-onboarding',
+      title: 'Com Onboarding Detalhado',
+      hypothesis: 'hypotheses-mvp-v1',
+      methodology: 'metodologia-the-mom-test',
+      persona: 'experie-brand-voice',
+      context: 'context-mvp-v1',
+      goals: 'goals-mvp-v1',
+      show_onboarding: true,
+      onboarding_config: {
+        title: 'Bem-vindo ao Experiê',
+        description: 'Um bate-papo rápido.',
+        estimated_time: '2 min',
+      },
+      contact_capture: {
+        enabled: false,
+        prompt: 'Deixe seu contato',
+      },
+    };
+
+    const parsed = ResearchSchema.parse(researchWithOnboarding);
+    expect(parsed.show_onboarding).toBe(true);
+    expect(parsed.onboarding_config?.title).toBe('Bem-vindo ao Experiê');
+    expect(parsed.onboarding_config?.estimated_time).toBe('2 min');
   });
 
   it('deve falhar se faltarem campos obrigatórios na pesquisa', () => {
@@ -38,13 +66,12 @@ describe('Zod Schemas', () => {
       campaign_name: 'Campanha Teste',
       target_audience_description: 'Moradores de SP',
       research_id: 'research-problem-validation-v1',
-      show_onboarding: true,
       active: true,
     };
 
     const parsed = CampaignSchema.parse(validCampaign);
     expect(parsed.hash_code).toBe('demo-test');
-    expect(parsed.show_onboarding).toBe(true);
+    expect(parsed.active).toBe(true);
   });
 
   it('deve falhar se faltar target_audience_description ou hash_code na campanha', () => {

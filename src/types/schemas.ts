@@ -5,6 +5,14 @@ export const ContactCaptureSchema = z.object({
   prompt: z.string().min(1, 'O prompt de captura de contato é obrigatório quando habilitado.'),
 });
 
+export const OnboardingConfigSchema = z.object({
+  title: z.string().min(1, 'Título do onboarding é obrigatório.'),
+  description: z.string().min(1, 'Descrição do onboarding é obrigatória.'),
+  estimated_time: z.string().default('3 min'),
+});
+
+export type OnboardingConfig = z.infer<typeof OnboardingConfigSchema>;
+
 export const ResearchSchema = z.object({
   id: z.string().min(1, 'ID da pesquisa é obrigatório.'),
   title: z.string().min(1, 'Título da pesquisa é obrigatório.'),
@@ -14,6 +22,8 @@ export const ResearchSchema = z.object({
   context: z.string().min(1, 'Referência do arquivo de contexto é obrigatória.'),
   goals: z.string().min(1, 'Referência do arquivo de metas é obrigatória.'),
   max_turns: z.number().int().positive().default(20),
+  show_onboarding: z.boolean().default(true),
+  onboarding_config: OnboardingConfigSchema.optional(),
   contact_capture: ContactCaptureSchema,
 });
 
@@ -24,7 +34,6 @@ export const CampaignSchema = z.object({
   campaign_name: z.string().min(1, 'Nome da campanha é obrigatório.'),
   target_audience_description: z.string().min(1, 'Descrição do público-alvo é obrigatória.'),
   research_id: z.string().min(1, 'ID da pesquisa vinculada é obrigatório.'),
-  show_onboarding: z.boolean().default(true),
   active: z.boolean().default(true),
 });
 

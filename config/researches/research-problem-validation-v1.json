@@ -7,6 +7,12 @@
   "context": "context-mvp-v1",
   "goals": "goals-mvp-v1",
   "max_turns": 20,
+  "show_onboarding": true,
+  "onboarding_config": {
+    "title": "Ajude o Experiê a mapear a vida gastronômica de SP",
+    "description": "Um bate-papo rápido e descontraído sobre como você decide onde comer e curtir a cidade. Leva menos de 3 minutinhos!",
+    "estimated_time": "3 min"
+  },
   "contact_capture": {
     "enabled": true,
     "prompt": "Se você quiser se inscrever como beta tester do Experie para ser um dos primeiros a ter acesso à plataforma e descobrir novas experiências na cidade, deixe seu WhatsApp ou e-mail aqui!"
