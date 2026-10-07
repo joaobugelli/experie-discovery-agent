@@ -12,6 +12,7 @@
     "db:check": "tsx scripts/test-supabase-connection.ts",
     "db:seed": "tsx scripts/seed-supabase.ts",
     "telemetry:check": "tsx scripts/test-langfuse-connection.ts",
+    "chat:live": "tsx scripts/interactive-chat.ts",
     "start": "tsx src/index.ts"
   },
   "keywords": [
