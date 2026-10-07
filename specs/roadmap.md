@@ -50,7 +50,7 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Aplicar migration inicial (`supabase/migrations/20261006000000_initial_schema.sql`).
   - Criar script de seed (`npm run db:seed`) para popular a pesquisa inicial e campanha demo (`demo-test`).
   - Configurar variáveis no `.env` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) e validar conexão.
-- [ ] **Configuração do Langfuse (Ambiente de Dev):**
+- [x] **Configuração do Langfuse (Ambiente de Dev):**
   - Criar conta e projeto no Langfuse Cloud (`cloud.langfuse.com`).
   - Obter API Keys (Public, Secret e Host) e configurar no `.env`.
   - Validar envio e visualização de traces com metadados de sessão e campanha.
