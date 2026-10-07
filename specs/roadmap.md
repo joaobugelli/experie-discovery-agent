@@ -82,3 +82,9 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 ## Próximos Passos (Pós-V1)
 - [ ] Agente de Síntese de Insights para compilar padrões de dor e cruzar dados entre campanhas.
 - [ ] Interface de chat para o fundador conversar diretamente com o compilado de entrevistas.
+
+---
+
+## Backlog Vivo de Melhorias
+Para itens de calibração fina do agente, edge cases identificados em testes e melhorias contínuas, consulte:
+👉 [`specs/backlog.md`](./backlog.md)
