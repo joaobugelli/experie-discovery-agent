@@ -9,6 +9,8 @@
     "test:watch": "vitest",
     "adk": "adk",
     "adk:web": "adk web agent.ts",
+    "db:check": "tsx scripts/test-supabase-connection.ts",
+    "db:seed": "tsx scripts/seed-supabase.ts",
     "start": "tsx src/index.ts"
   },
   "keywords": [
