@@ -13,7 +13,7 @@ async function main() {
   const supabaseUrl = process.env.SUPABASE_URL!;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY!;
   const geminiApiKey = process.env.GEMINI_API_KEY!;
-  const geminiModelName = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const geminiModelName = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 
   if (!supabaseUrl || !supabaseKey || !geminiApiKey) {
     console.error('❌ Erro: SUPABASE_URL, SUPABASE_KEY e GEMINI_API_KEY são obrigatórios.');
