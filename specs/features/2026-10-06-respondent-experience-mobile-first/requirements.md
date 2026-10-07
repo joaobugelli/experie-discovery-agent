@@ -12,10 +12,17 @@ Esta fase tem dois grandes objetivos interligados:
 ### 1. Resolução de Campanha e Roteamento
 - **Rota canônica de campanha:** O respondente acessa via `/c/[hash]` (ex: `/c/demo-test` ou hash alfanumérica).
 - **Compatibilidade com Query Param:** Se o usuário acessar `/?c=[hash]`, a aplicação redireciona automaticamente para `/c/[hash]`.
-- **Acesso sem identificador:** Caso acesse `/` sem parâmetros, a aplicação carrega uma campanha padrão ativa ou exibe uma tela amigável informando a necessidade de um link de campanha válido.
+- **Acesso sem identificador (Home Básica):** Caso acesse a raiz (`/`) sem parâmetros de campanha, a aplicação exibe uma landing page institucional minimalista e acolhedora sobre o Experiê (proposta de valor, identidade da marca e um convite institucional). Se o acesso contiver query `/?c=[hash]`, ocorre redirecionamento imediato para `/c/[hash]`.
 - **Resolução de dados:** Ao acessar `/c/[hash]`, o servidor/cliente resolve a campanha no banco (`campaigns`), verifica se está ativa, obtém a pesquisa associada (`researches`) e cria ou recupera a sessão do respondente (`sessions`).
 
-### 2. Fluxo de Onboarding
+### 2. Prevenção de Respostas Duplicadas
+- **Controle por Dispositivo/Navegador:** Ao finalizar a entrevista de uma determinada campanha, a aplicação grava no navegador do respondente (via cookie seguro ou `localStorage` com a chave `experie_completed_[hash]`) o registro de conclusão associado à `session_id`.
+- **Comportamento ao Reabrir o Link:** Se o respondente tentar acessar `/c/[hash]` novamente após já ter finalizado a pesquisa, a aplicação identifica o estado e exibe uma tela amigável de "Entrevista já realizada":
+  - Mensagem de agradecimento reforçando que a contribuição dele já foi registrada com sucesso.
+  - Opção de atualizar o contato deixado ou visitar a home do Experiê.
+  - O chat e o onboarding não são reabertos para evitar poluição de dados na pesquisa.
+
+### 3. Fluxo de Onboarding
 - **Com Onboarding ativo (`show_onboarding: true`):**
   - Exibe tela única, limpa e acolhedora com a identidade visual do Experiê.
   - Apresenta uma contextualização breve sobre a pesquisa (ex: dinâmica de saídas em SP), enfatizando que é uma conversa rápida de ~3 minutos, sem respostas certas ou erradas.
@@ -23,7 +30,7 @@ Esta fase tem dois grandes objetivos interligados:
 - **Sem Onboarding (`show_onboarding: false`):**
   - O respondente é direcionado diretamente para o chat, exibindo apenas um loading / splash suave de inicialização da sessão.
 
-### 3. Interface de Chat Mobile-First
+### 4. Interface de Chat Mobile-First
 - **Layout responsivo:** Otimizado prioritariamente para telas de smartphones (375px a 430px de largura), ocupando 100% da altura da viewport móvel com tratamento de safe areas (iOS Safari e Android Chrome).
 - **Balões de mensagem:**
   - Balões do assistente: identidade Experiê, tom acolhedor e visual moderno.
@@ -34,13 +41,14 @@ Esta fase tem dois grandes objetivos interligados:
   - Streaming em tempo real da resposta do modelo Gemini via Vercel AI SDK.
 - **Controle de turno:** Injeção do pacing da conversa no prompt a cada turno (`turn_number` de `max_turns`).
 
-### 4. Encerramento Empático & Captura de Contato (Leads)
+### 5. Encerramento Empático & Captura de Contato (Leads)
 - **Gatilho de encerramento:** Disparado quando o agente invoca a tool `conclude_interview` ou quando o limite de turnos (`max_turns`) é atingido.
 - **Comportamento da interface:**
   - O campo de envio de novas mensagens é bloqueado de forma amigável.
   - Renderiza um card final de agradecimento empático pelo tempo e pelas histórias compartilhadas.
   - Apresenta um formulário opcional e voluntário para o respondente deixar seu contato (e-mail ou WhatsApp) e checkbox de consentimento para ser chamado para novidades ou testes do Experiê.
   - O envio do contato registra o registro na tabela `leads` no Supabase via `/api/leads`.
+  - Salva o estado de conclusão localmente para prevenção de respostas duplicadas.
 
 ---
 
