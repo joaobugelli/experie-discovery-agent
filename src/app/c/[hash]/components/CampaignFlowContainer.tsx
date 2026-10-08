@@ -29,6 +29,7 @@ interface CampaignFlowContainerProps {
 export function CampaignFlowContainer({ campaign, research }: CampaignFlowContainerProps) {
   const [step, setStep] = useState<'loading' | 'onboarding' | 'chat' | 'already_completed'>('loading');
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [initialMessage, setInitialMessage] = useState<string | undefined>(undefined);
   const [isStarting, setIsStarting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -70,6 +71,7 @@ export function CampaignFlowContainer({ campaign, research }: CampaignFlowContai
       }
 
       setSessionId(data.data.session_id);
+      setInitialMessage(data.data.initial_message);
       setStep('chat');
     } catch (err) {
       console.error('Erro ao iniciar sessão:', err);
@@ -120,6 +122,7 @@ export function CampaignFlowContainer({ campaign, research }: CampaignFlowContai
       <ChatContainer
         sessionId={sessionId}
         campaignHash={campaign.hash_code}
+        initialMessage={initialMessage}
         contactPrompt={research.contact_capture?.prompt}
       />
     );

@@ -37,11 +37,12 @@ async function main() {
   const sessionData = await sessionRes.json();
   console.log('Resposta /api/sessions:', sessionData);
 
-  if (!sessionData.success || !sessionData.data?.session_id) {
-    throw new Error('Falha ao criar sessão via API.');
+  if (!sessionData.success || !sessionData.data?.session_id || !sessionData.data?.initial_message) {
+    throw new Error('Falha ao criar sessão via API ou saudação inicial ausente.');
   }
   const sessionId = sessionData.data.session_id;
   console.log(`✓ Sessão criada com sucesso: ${sessionId}`);
+  console.log(`✓ Saudação inicial gerada pela LLM: "${sessionData.data.initial_message.slice(0, 80)}..."`);
 
   // 4. Testa envio de mensagem no chat via POST /api/chat
   console.log('\n4. Testando POST /api/chat ...');
@@ -60,7 +61,7 @@ async function main() {
   if (!chatData.success || !chatData.data?.agent_response) {
     throw new Error(`Falha no chat: ${chatData.error || 'resposta vazia'}`);
   }
-  console.log(`✓ Agente respondeu: "${chatData.data.agent_response}"`);
+  console.log(`✓ Agente respondeu ao usuário: "${chatData.data.agent_response}"`);
   console.log(`✓ Trace ID gerado: ${chatData.data.trace_id}`);
 
   // 5. Testa gravação de lead via POST /api/leads
@@ -107,12 +108,14 @@ async function main() {
     .select('*')
     .eq('session_id', sessionId);
 
-  console.log(`✓ Sessão no banco: status=${dbSession.status}, turn=${dbSession.current_turn}`);
-  console.log(`✓ Mensagens gravadas: ${dbMessages.length} (esperado: 2 - user e assistant)`);
-  for (const m of dbMessages) {
+  console.log(`✓ Sessão no banco: status=${dbSession?.status}, turn=${dbSession?.current_turn}`);
+  const msgs = dbMessages ?? [];
+  console.log(`✓ Mensagens gravadas: ${msgs.length} (esperado: 3 - assistente abertura, usuário, assistente resposta)`);
+  for (const m of msgs) {
     console.log(`   - [${m.role}] [turn ${m.turn_number}] trace_id=${m.trace_id?.slice(0, 8)}... : ${m.content.slice(0, 60)}...`);
   }
-  console.log(`✓ Leads gravados: ${dbLeads.length} (${dbLeads[0]?.contact_type}: ${dbLeads[0]?.contact_value})`);
+  const leads = dbLeads ?? [];
+  console.log(`✓ Leads gravados: ${leads.length} (${leads[0]?.contact_type}: ${leads[0]?.contact_value})`);
 
   console.log('\n🎉 TODOS OS TESTES E2E PASSARAM COM SUCESSO!');
 }

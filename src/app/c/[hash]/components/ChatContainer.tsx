@@ -20,20 +20,52 @@ interface ChatContainerProps {
 export function ChatContainer({
   sessionId,
   campaignHash,
-  initialMessage = 'E aí, tudo bem? Que legal você ter topado bater esse papo! Me conta: da última vez que você saiu para comer ou beber algo fora aqui em SP, para onde você foi e como escolheu o lugar?',
+  initialMessage,
   contactPrompt,
 }: ChatContainerProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'welcome',
-      role: 'assistant',
-      content: initialMessage,
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => {
+    if (initialMessage) {
+      return [
+        {
+          id: 'welcome',
+          role: 'assistant',
+          content: initialMessage,
+        },
+      ];
+    }
+    return [];
+  });
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Se não recebemos initialMessage via prop, busca o histórico da sessão no servidor
+  useEffect(() => {
+    if (messages.length === 0) {
+      if (initialMessage) {
+        setMessages([
+          {
+            id: 'welcome',
+            role: 'assistant',
+            content: initialMessage,
+          },
+        ]);
+      } else {
+        fetch(`/api/sessions?session_id=${sessionId}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success && data.data?.messages?.length > 0) {
+              setMessages(data.data.messages);
+              if (data.data.session?.status === 'completed') {
+                setIsCompleted(true);
+              }
+            }
+          })
+          .catch((err) => console.error('Erro ao buscar mensagens da sessão:', err));
+      }
+    }
+  }, [sessionId, initialMessage, messages.length]);
 
   // Auto-scroll suave para a última mensagem
   const scrollToBottom = () => {
@@ -150,7 +182,7 @@ export function ChatContainer({
         })}
 
         {/* Indicador de Digitação (Typing Indicator) sobre o fundo preto */}
-        {isLoading && (
+        {(isLoading || messages.length === 0) && (
           <div className="flex items-center gap-1.5 py-2 px-1 text-zinc-400">
             <span className="w-2 h-2 rounded-full bg-zinc-500 animate-bounce [animation-delay:-0.3s]" />
             <span className="w-2 h-2 rounded-full bg-zinc-500 animate-bounce [animation-delay:-0.15s]" />
