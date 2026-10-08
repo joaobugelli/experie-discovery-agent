@@ -137,18 +137,31 @@ export function ChatContainer({
   };
 
   return (
-    <div className="flex flex-col h-dvh max-w-md mx-auto w-full bg-black text-zinc-100">
+    <div className="relative flex flex-col h-dvh max-w-md mx-auto w-full bg-black text-zinc-100 overflow-hidden">
       {/* Header Fixo com Degradê de Opacidade */}
-      <header className="sticky top-0 z-20 flex items-center justify-between px-5 pt-3.5 pb-6 bg-gradient-to-b from-black/90 via-black/60 to-transparent safe-pt">
-        <div className="flex items-center">
+      <header className="absolute top-0 inset-x-0 z-20 pointer-events-none safe-pt">
+        {/* Camada de Degradê e Blur Fading */}
+        <div
+          className="absolute inset-0 h-28 pointer-events-none"
+          style={{
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0) 100%)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+          }}
+        />
+
+        {/* Conteúdo do Header (Título experie guide) */}
+        <div className="relative flex items-center justify-between px-5 pt-3.5 pb-4 pointer-events-auto">
           <span className="font-urbanist lowercase text-lg font-semibold tracking-tight text-white select-none">
             experie guide
           </span>
         </div>
       </header>
 
-      {/* Área de Mensagens com Scroll */}
-      <main className="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+      {/* Área de Mensagens com Scroll (passando por baixo do header) */}
+      <main className="flex-1 overflow-y-auto px-4 pt-20 pb-6 space-y-6">
         {messages.map((msg) => {
           const isUser = msg.role === 'user';
           return (
