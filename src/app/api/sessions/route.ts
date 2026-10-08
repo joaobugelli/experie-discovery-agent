@@ -7,6 +7,7 @@ import { LocalFileConfigRepository } from '@/repositories/config-repository';
 import { SupabaseSessionRepository } from '@/repositories/supabase-session-repository';
 import { PromptCompiler } from '@/services/prompt-compiler';
 import { TelemetryService } from '@/services/telemetry-service';
+import { sanitizeAgentResponse } from '@/utils/sanitize-response';
 
 const CreateSessionPayloadSchema = z.object({
   hash_code: z.string().min(1, 'Código de campanha obrigatório.'),
@@ -126,7 +127,7 @@ export async function POST(request: Request): Promise<Response> {
     const geminiModelName = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 
     let initialGreeting =
-      'E aí, tudo bem? Obrigado pelo tempo pra gente bater esse papo! Pra eu te conhecer melhor, me conta: o que você mais curte fazer por São Paulo no seu tempo livre?';
+      'Eai, tudo bem?\n\nObrigado por dedicar um tempinho pra gente bater esse papo!\n\nPra eu te conhecer um pouco melhor, me conta: o que você mais curte fazer por São Paulo no seu tempo livre? Você é mais do time dos parques, rolê cultural, ou prefere curtir um barzinho ou restaurante novo?';
 
     const systemPrompt = await promptCompiler.compile(research, {
       currentTurn: 1,
@@ -151,9 +152,10 @@ export async function POST(request: Request): Promise<Response> {
         const aiResult = await generateText({
           model: google(geminiModelName),
           system: systemPrompt,
-          prompt: 'Inicie a conversa conforme as instruções de abertura do Turno 1.',
+          prompt:
+            'Inicie a conversa conforme as instruções de abertura do Turno 1. IMPORTANTE: Separe a sua fala em 2 ou 3 parágrafos curtos, inserindo uma linha em branco (\\n\\n) entre eles para facilitar a leitura no celular.',
         });
-        initialGreeting = aiResult.text.trim();
+        initialGreeting = sanitizeAgentResponse(aiResult.text.trim());
 
         await telemetry.endTurnTrace({
           traceId,

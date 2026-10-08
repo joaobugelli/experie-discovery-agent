@@ -168,13 +168,21 @@ export function ChatContainer({
             >
               {isUser ? (
                 // Balão do Usuário: fundo azul/índigo escuro profundo conforme referência
-                <div className="max-w-[82%] px-4 py-3 rounded-2xl bg-[#16194f] border border-indigo-900/40 text-white text-sm sm:text-base leading-relaxed break-words shadow-sm">
-                  {msg.content}
+                <div className="max-w-[82%] px-4 py-3 rounded-2xl bg-[#16194f] border border-indigo-900/40 text-white text-sm sm:text-base leading-relaxed break-words shadow-sm space-y-2 whitespace-pre-line">
+                  {msg.content.split(/\n\s*\n/).map((paragraph, idx) => (
+                    <p key={idx} className="leading-relaxed">
+                      {paragraph.trim()}
+                    </p>
+                  ))}
                 </div>
               ) : (
                 // Mensagem do Assistente: SEM balão, respirando direto no fundo preto conforme referência
-                <div className="max-w-[92%] text-zinc-100 text-sm sm:text-base leading-relaxed break-words pt-1">
-                  {msg.content}
+                <div className="max-w-[92%] text-zinc-100 text-sm sm:text-base leading-relaxed break-words pt-1 space-y-3 whitespace-pre-line">
+                  {msg.content.split(/\n\s*\n/).map((paragraph, idx) => (
+                    <p key={idx} className="leading-relaxed">
+                      {paragraph.trim()}
+                    </p>
+                  ))}
                 </div>
               )}
             </div>
