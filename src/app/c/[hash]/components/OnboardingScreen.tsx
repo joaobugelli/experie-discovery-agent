@@ -13,12 +13,10 @@ const DEFAULT_PARAGRAPHS = [
   'Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.',
   'Queremos ouvir como você aproveita sua cidade, começando pelas suas experiências gastronômicas. Suas histórias vão ajudar a construir esse projeto.',
 ];
-const DEFAULT_COMPONENT_TEXT = 'Converse com a IA do experie. Você pode encerrar quando quiser.';
-
 export function OnboardingScreen({
   title = DEFAULT_TITLE,
   description,
-  componentText = DEFAULT_COMPONENT_TEXT,
+  componentText,
   onStart,
   isLoading = false,
 }: OnboardingScreenProps) {
@@ -64,20 +62,23 @@ export function OnboardingScreen({
           </div>
         </div>
 
-        {/* Componente informativo */}
-        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
-          <p className="text-xs text-zinc-300 leading-relaxed">
-            {componentText === DEFAULT_COMPONENT_TEXT ? (
-              <>
-                Converse com a IA do{' '}
-                <span className="font-urbanist lowercase font-semibold text-white">experie</span>. Você pode encerrar quando quiser.
-              </>
-            ) : (
-              componentText
-            )}
-          </p>
-        </div>
+        {/* Componente informativo condicional (só renderiza se preenchido na configuração) */}
+        {componentText && componentText.trim().length > 0 && (
+          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
+            <p className="text-xs text-zinc-300 leading-relaxed">
+              {componentText.includes('experie') ? (
+                <>
+                  {componentText.split('experie')[0]}
+                  <span className="font-urbanist lowercase font-semibold text-white">experie</span>
+                  {componentText.split('experie')[1]}
+                </>
+              ) : (
+                componentText
+              )}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Botão de Ação */}
