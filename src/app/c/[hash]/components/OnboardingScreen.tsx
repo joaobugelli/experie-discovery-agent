@@ -8,27 +8,21 @@ interface OnboardingScreenProps {
   isLoading?: boolean;
 }
 
-const DEFAULT_TITLE = 'Faça parte do começo do experie guide';
-const DEFAULT_PARAGRAPHS = [
-  'Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.',
-  'Queremos ouvir como você aproveita sua cidade, começando pelas suas experiências gastronômicas. Suas histórias vão ajudar a construir esse projeto.',
-];
+const DEFAULT_TITLE = 'faça parte do começo do experie guide';
+const DEFAULT_DESCRIPTION =
+  'Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.\n\nQueremos ouvir como você aproveita sua cidade, começando pelas suas experiências gastronômicas. Suas histórias vão ajudar a construir esse projeto.';
+
 export function OnboardingScreen({
   title = DEFAULT_TITLE,
-  description,
+  description = DEFAULT_DESCRIPTION,
   componentText,
   onStart,
   isLoading = false,
 }: OnboardingScreenProps) {
-  const paragraphs =
-    description && !description.includes('pesquisando hábitos')
-      ? description.split(/\n\s*\n/).filter((p) => p.trim().length > 0)
-      : DEFAULT_PARAGRAPHS;
-
-  const displayTitle =
-    title && title !== 'Ajude a moldar o futuro da gastronomia em SP'
-      ? title
-      : DEFAULT_TITLE;
+  const paragraphs = description
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
 
   return (
     <div className="flex-1 flex flex-col justify-between max-w-md mx-auto w-full text-left safe-pb animate-fade-in">
@@ -44,20 +38,13 @@ export function OnboardingScreen({
       {/* Conteúdo Central Acolhedor */}
       <div className="my-auto px-5 py-6 space-y-6">
         <div className="space-y-4">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
-            {displayTitle === DEFAULT_TITLE ? (
-              <>
-                Faça parte do começo do{' '}
-                <span className="font-urbanist lowercase font-semibold">experie guide</span>
-              </>
-            ) : (
-              displayTitle
-            )}
+          <h1 className="font-urbanist text-[1.6rem] font-bold tracking-tight text-white leading-tight">
+            {title}
           </h1>
 
           <div className="space-y-3 text-zinc-400 text-sm leading-relaxed">
             {paragraphs.map((p, idx) => (
-              <p key={idx}>{p.trim()}</p>
+              <p key={idx}>{p}</p>
             ))}
           </div>
         </div>
@@ -67,15 +54,7 @@ export function OnboardingScreen({
           <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
             <p className="text-xs text-zinc-300 leading-relaxed">
-              {componentText.includes('experie') ? (
-                <>
-                  {componentText.split('experie')[0]}
-                  <span className="font-urbanist lowercase font-semibold text-white">experie</span>
-                  {componentText.split('experie')[1]}
-                </>
-              ) : (
-                componentText
-              )}
+              {componentText}
             </p>
           </div>
         )}
