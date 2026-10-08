@@ -1,18 +1,47 @@
 import { createClient } from '@supabase/supabase-js';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { generateText, tool } from 'ai';
+import { generateText, tool, isStepCount } from 'ai';
 import { z } from 'zod';
 import { SupabaseConfigRepository } from '@/repositories/supabase-config-repository';
 import { LocalFileConfigRepository } from '@/repositories/config-repository';
 import { SupabaseSessionRepository } from '@/repositories/supabase-session-repository';
 import { PromptCompiler } from '@/services/prompt-compiler';
 import { TelemetryService } from '@/services/telemetry-service';
+import { sanitizeAgentResponse } from '@/utils/sanitize-response';
 
 const ChatRequestSchema = z.object({
   session_id: z.string().uuid('session_id deve ser um UUID válido.'),
   message: z.string().min(1, 'A mensagem não pode ser vazia.'),
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
+
+/**
+ * Intercepta chamadas de tools que o modelo tenha acidentalmente emitido como texto e as persiste no Supabase.
+ */
+async function extractAndRecordMissedGoals(
+  text: string,
+  sessionId: string,
+  supabase: any
+): Promise<void> {
+  if (!text || !text.includes('record_goal_progress')) return;
+  const toolCallRegex =
+    /`?record_goal_progress`?\s*\(\s*(?:goal_id\s*=\s*)?["']([^"']+)["']\s*,\s*(?:evidence_summary\s*=\s*)?["']([^"']+)["']\s*\)/gi;
+  let match: RegExpExecArray | null;
+  while ((match = toolCallRegex.exec(text)) !== null) {
+    const [, goalId, evidenceSummary] = match;
+    try {
+      await supabase.from('session_goals').insert({
+        session_id: sessionId,
+        goal_id: goalId,
+        status: 'satisfied',
+        evidence: evidenceSummary,
+      } as any);
+      console.log(`[Discovery Tool Sanitizer] Meta interceptada e salva: [${goalId}] -> ${evidenceSummary}`);
+    } catch (err) {
+      console.error('[Discovery Tool Sanitizer] Erro ao gravar meta interceptada:', err);
+    }
+  }
+}
 
 export async function POST(request: Request): Promise<Response> {
   const telemetry = new TelemetryService();
@@ -118,6 +147,7 @@ export async function POST(request: Request): Promise<Response> {
         model,
         system: systemPrompt,
         messages: conversationHistory,
+        stopWhen: isStepCount(3),
         tools: {
           record_goal_progress: tool({
             description:
@@ -160,6 +190,19 @@ export async function POST(request: Request): Promise<Response> {
       });
 
       agentResponse = aiResult.text;
+
+      // 1. Intercepta e salva qualquer meta que o modelo tenha acidentalmente emitido como texto
+      await extractAndRecordMissedGoals(agentResponse, session.session_id, supabase);
+
+      // 2. Sanitiza o texto para remover qualquer vazamento de código/invocação de tool para o usuário
+      agentResponse = sanitizeAgentResponse(agentResponse);
+
+      // 3. Fallback defensivo para nunca deixar mensagem vazia se a LLM tiver apenas chamado tools
+      if (!agentResponse) {
+        agentResponse =
+          'Entendi perfeitamente! E me conta, como foi essa experiência na prática da última vez?';
+      }
+
       usageData = {
         promptTokens: aiResult.usage?.inputTokens,
         completionTokens: aiResult.usage?.outputTokens,

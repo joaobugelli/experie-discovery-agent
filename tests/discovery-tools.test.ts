@@ -35,4 +35,20 @@ describe('Discovery Tools', () => {
     expect(sessionConclusion?.status).toBe('completed');
     expect(sessionConclusion?.contactPromptShown).toBe(true);
   });
+
+  it('deve sanitizar vazamentos acidentais de chamadas de tool na fala do agente', async () => {
+    const { sanitizeAgentResponse } = await import('../src/utils/sanitize-response');
+
+    const leakedText =
+      'Entendi, acaba virando um "cemitério de dicas", né?\n\n' +
+      '`record_goal_progress`(goal_id="organizacao-indicacoes", evidence_summary="O usuário anota dicas em um bloco de notas.")\n\n' +
+      'O que você sente que falta na hora de escolher um lugar novo?';
+
+    const cleaned = sanitizeAgentResponse(leakedText);
+
+    expect(cleaned).not.toContain('record_goal_progress');
+    expect(cleaned).not.toContain('organizacao-indicacoes');
+    expect(cleaned).toContain('Entendi, acaba virando um "cemitério de dicas", né?');
+    expect(cleaned).toContain('O que você sente que falta na hora de escolher um lugar novo?');
+  });
 });
