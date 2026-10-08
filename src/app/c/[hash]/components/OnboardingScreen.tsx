@@ -38,7 +38,7 @@ export function OnboardingScreen({
       {/* Conteúdo Central Acolhedor */}
       <div className="my-auto px-5 py-6 space-y-6">
         <div className="space-y-4">
-          <h1 className="font-urbanist text-[1.6rem] font-bold tracking-tight text-white leading-tight">
+          <h1 className="text-[1.8rem] font-bold tracking-tight text-white leading-tight">
             {title}
           </h1>
 
