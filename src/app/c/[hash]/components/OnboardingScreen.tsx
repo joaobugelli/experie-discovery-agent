@@ -24,7 +24,7 @@ export function OnboardingScreen({
         <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
           <Compass className="w-4 h-4" />
         </div>
-        <span className="font-semibold text-lg tracking-tight text-white">Experiê</span>
+        <span className="font-urbanist lowercase font-semibold text-lg tracking-tight text-white">experie</span>
       </div>
 
       {/* Conteúdo Central Acolhedor */}

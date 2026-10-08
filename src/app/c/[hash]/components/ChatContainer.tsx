@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Compass, Send, Mic, Sparkles } from 'lucide-react';
+import { Send, Mic } from 'lucide-react';
 import { InterviewCompletedCard } from './InterviewCompletedCard';
 
 export interface ChatMessage {
@@ -138,22 +138,12 @@ export function ChatContainer({
 
   return (
     <div className="flex flex-col h-dvh max-w-md mx-auto w-full bg-black text-zinc-100">
-      {/* Header Fixo Minimalista */}
-      <header className="sticky top-0 z-20 flex items-center justify-between px-5 py-3.5 bg-black/90 backdrop-blur-md border-b border-zinc-900 safe-pt">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-600/30">
-            <Compass className="w-3.5 h-3.5" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-sm tracking-tight text-white leading-none">Experiê</span>
-            <span className="text-[10px] text-zinc-400 flex items-center gap-1 mt-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
-              online
-            </span>
-          </div>
-        </div>
-        <div className="p-1 rounded-full text-zinc-500 hover:text-zinc-300">
-          <Sparkles className="w-4 h-4 text-indigo-400/80" />
+      {/* Header Fixo com Degradê de Opacidade */}
+      <header className="sticky top-0 z-20 flex items-center justify-between px-5 pt-3.5 pb-6 bg-gradient-to-b from-black/90 via-black/60 to-transparent safe-pt">
+        <div className="flex items-center">
+          <span className="font-urbanist lowercase text-lg font-semibold tracking-tight text-white select-none">
+            experie guide
+          </span>
         </div>
       </header>
 
@@ -219,7 +209,7 @@ export function ChatContainer({
         ) : (
           <form
             onSubmit={handleSendMessage}
-            className="flex items-center bg-[#27272a] rounded-full px-3 py-1.5 border border-zinc-700/60 shadow-lg focus-within:border-indigo-500/70 transition-all"
+            className="flex items-center bg-[#27272a] rounded-full px-3 py-1.5 border border-zinc-700/60 shadow-lg transition-all"
           >
             <input
               type="text"
@@ -227,7 +217,7 @@ export function ChatContainer({
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Digite sua mensagem..."
               disabled={isLoading}
-              className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder-zinc-400 focus:outline-none"
+              className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder-zinc-400 outline-none focus:outline-none focus:ring-0 focus:border-transparent"
             />
 
             <div className="flex items-center gap-2 pr-1">
