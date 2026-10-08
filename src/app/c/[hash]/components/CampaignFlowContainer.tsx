@@ -17,6 +17,7 @@ interface CampaignFlowContainerProps {
     onboarding_config?: {
       title: string;
       description: string;
+      component_text?: string;
       estimated_time?: string;
     };
     contact_capture?: {
@@ -109,6 +110,7 @@ export function CampaignFlowContainer({ campaign, research }: CampaignFlowContai
         <OnboardingScreen
           title={research.onboarding_config?.title}
           description={research.onboarding_config?.description}
+          componentText={research.onboarding_config?.component_text}
           onStart={startSession}
           isLoading={isStarting}
         />

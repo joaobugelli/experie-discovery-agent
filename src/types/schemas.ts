@@ -8,7 +8,8 @@ export const ContactCaptureSchema = z.object({
 export const OnboardingConfigSchema = z.object({
   title: z.string().min(1, 'Título do onboarding é obrigatório.'),
   description: z.string().min(1, 'Descrição do onboarding é obrigatória.'),
-  estimated_time: z.string().default('3 min'),
+  component_text: z.string().optional(),
+  estimated_time: z.string().optional(),
 });
 
 export type OnboardingConfig = z.infer<typeof OnboardingConfigSchema>;

@@ -9,9 +9,9 @@
   "max_turns": 20,
   "show_onboarding": true,
   "onboarding_config": {
-    "title": "Ajude o Experiê a mapear a vida gastronômica de SP",
-    "description": "Um bate-papo rápido e descontraído sobre como você decide onde comer e curtir a cidade. Leva menos de 3 minutinhos!",
-    "estimated_time": "3 min"
+    "title": "Faça parte do começo do experie guide",
+    "description": "Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.\n\nQueremos ouvir como você aproveita sua cidade, começando pelas suas experiências gastronômicas. Suas histórias vão ajudar a construir esse projeto.",
+    "component_text": "Converse com a IA do experie. Você pode encerrar quando quiser."
   },
   "contact_capture": {
     "enabled": true,
