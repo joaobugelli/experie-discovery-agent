@@ -140,11 +140,11 @@ export function ChatContainer({
     <div className="relative flex flex-col h-dvh max-w-md mx-auto w-full bg-black text-zinc-100 overflow-hidden">
       {/* Header Fixo com Degradê de Opacidade */}
       <header className="absolute top-0 inset-x-0 z-20 pointer-events-none safe-pt">
-        {/* Camada de Degradê Compacta e Limpa */}
+        {/* Camada de Degradê: 100% Preto no topo, mais escuro e transição suave */}
         <div
-          className="absolute top-0 left-0 right-0 h-20 pointer-events-none"
+          className="absolute top-0 left-0 right-0 h-24 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%)',
+            background: 'linear-gradient(180deg, #000000 0%, #000000 45%, rgba(0, 0, 0, 0.85) 70%, rgba(0, 0, 0, 0.3) 90%, rgba(0, 0, 0, 0) 100%)',
           }}
         />
 
