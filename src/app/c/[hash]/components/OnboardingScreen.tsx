@@ -1,21 +1,37 @@
 'use client';
 
-import { ShieldCheck } from 'lucide-react';
-
 interface OnboardingScreenProps {
-  title: string;
+  title?: string;
   description?: string;
-  estimatedTime?: string;
+  componentText?: string;
   onStart: () => void;
   isLoading?: boolean;
 }
 
+const DEFAULT_TITLE = 'Faça parte do começo do experie guide';
+const DEFAULT_PARAGRAPHS = [
+  'Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.',
+  'Queremos ouvir como você aproveita sua cidade, começando pelas suas experiências gastronômicas. Suas histórias vão ajudar a construir esse projeto.',
+];
+const DEFAULT_COMPONENT_TEXT = 'Converse com a IA do experie. Você pode encerrar quando quiser.';
+
 export function OnboardingScreen({
-  title,
+  title = DEFAULT_TITLE,
   description,
+  componentText = DEFAULT_COMPONENT_TEXT,
   onStart,
   isLoading = false,
 }: OnboardingScreenProps) {
+  const paragraphs =
+    description && !description.includes('pesquisando hábitos')
+      ? description.split(/\n\s*\n/).filter((p) => p.trim().length > 0)
+      : DEFAULT_PARAGRAPHS;
+
+  const displayTitle =
+    title && title !== 'Ajude a moldar o futuro da gastronomia em SP'
+      ? title
+      : DEFAULT_TITLE;
+
   return (
     <div className="flex-1 flex flex-col justify-between max-w-md mx-auto w-full text-left safe-pb animate-fade-in">
       {/* Header exatamente igual ao do Chat (fonte, tamanho e posição) */}
@@ -29,25 +45,37 @@ export function OnboardingScreen({
 
       {/* Conteúdo Central Acolhedor */}
       <div className="my-auto px-5 py-6 space-y-6">
-        <div className="space-y-3">
+        <div className="space-y-4">
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
-            {title}
+            {displayTitle === DEFAULT_TITLE ? (
+              <>
+                Faça parte do começo do{' '}
+                <span className="font-urbanist lowercase font-semibold">experie guide</span>
+              </>
+            ) : (
+              displayTitle
+            )}
           </h1>
-          {description && (
-            <p className="text-zinc-400 text-sm leading-relaxed pt-1">
-              {description}
-            </p>
-          )}
+
+          <div className="space-y-3 text-zinc-400 text-sm leading-relaxed">
+            {paragraphs.map((p, idx) => (
+              <p key={idx}>{p.trim()}</p>
+            ))}
+          </div>
         </div>
 
-        {/* Card explicativo do Mom Test */}
-        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 space-y-2.5">
-          <div className="flex items-center gap-2 text-zinc-300 text-xs font-medium">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            Bate-papo informal e direto ao ponto
-          </div>
-          <p className="text-xs text-zinc-400 leading-relaxed pl-6">
-            Não existem respostas certas ou erradas. Queremos apenas ouvir como é a sua rotina real de saídas e restaurantes em São Paulo.
+        {/* Componente informativo */}
+        <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
+          <p className="text-xs text-zinc-300 leading-relaxed">
+            {componentText === DEFAULT_COMPONENT_TEXT ? (
+              <>
+                Converse com a IA do{' '}
+                <span className="font-urbanist lowercase font-semibold text-white">experie</span>. Você pode encerrar quando quiser.
+              </>
+            ) : (
+              componentText
+            )}
           </p>
         </div>
       </div>

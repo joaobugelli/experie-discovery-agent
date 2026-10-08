@@ -107,9 +107,8 @@ export function CampaignFlowContainer({ campaign, research }: CampaignFlowContai
           </div>
         )}
         <OnboardingScreen
-          title={research.onboarding_config?.title || research.title}
+          title={research.onboarding_config?.title}
           description={research.onboarding_config?.description}
-          estimatedTime={research.onboarding_config?.estimated_time}
           onStart={startSession}
           isLoading={isStarting}
         />
