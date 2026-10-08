@@ -142,22 +142,22 @@ export function ChatContainer({
       <header className="absolute top-0 inset-x-0 z-20 pointer-events-none safe-pt">
         {/* Camada de Degradê Compacta e Limpa */}
         <div
-          className="absolute top-0 left-0 right-0 h-16 pointer-events-none"
+          className="absolute top-0 left-0 right-0 h-20 pointer-events-none"
           style={{
             background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%)',
           }}
         />
 
         {/* Conteúdo do Header (Título experie guide) */}
-        <div className="relative flex items-center justify-between px-5 pt-3.5 pb-2 pointer-events-auto">
+        <div className="relative flex items-center justify-between px-5 pt-4 pb-2 pointer-events-auto">
           <span className="font-urbanist lowercase text-lg font-semibold tracking-tight text-white select-none">
             experie guide
           </span>
         </div>
       </header>
 
-      {/* Área de Mensagens com Scroll (passando por baixo do header) */}
-      <main className="flex-1 overflow-y-auto px-4 pt-16 pb-6 space-y-6">
+      {/* Área de Mensagens com Scroll (com respiro elegante no topo) */}
+      <main className="flex-1 overflow-y-auto px-4 pt-24 pb-8 space-y-6">
         {messages.map((msg) => {
           const isUser = msg.role === 'user';
           return (
