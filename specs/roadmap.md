@@ -1,4 +1,4 @@
-# Roadmap — Experiê Discovery Agent
+# Roadmap — Experie Discovery Agent
 
 O roadmap organiza a sequência de implementação com foco **Agent-First**: calibrar e validar o comportamento do agente conversacional e sua adesão à metodologia *The Mom Test* antes de construir as camadas de interface e infraestrutura.
 
@@ -58,7 +58,7 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Suporte a rota de campanha `/c/[hash]` (URL limpa para QR Code) com fallback/redirecionamento para `/?c=[hash]`.
   - Validação da campanha via banco de dados e recuperação do manifesto de pesquisa associado.
 - [x] **Tela de Onboarding Acolhedora:**
-  - Apresentação contextualizada do Experiê e do propósito do bate-papo (~3 min, sem respostas certas/erradas).
+  - Apresentação contextualizada do Experie e do propósito do bate-papo (~3 min, sem respostas certas/erradas).
   - Respeitar a flag `show_onboarding`: se `false`, abrir o chat diretamente com transição/loading suave.
 - [x] **Interface de Chat Mobile-First:**
   - Layout minimalista em Tailwind CSS, safe areas para mobile, balões de conversa e auto-scroll.
@@ -67,13 +67,17 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Bloqueio de novos inputs ao concluir a entrevista (`conclude_interview` ou `max_turns`).
   - Card empático de agradecimento e formulário voluntário de contato (e-mail / WhatsApp + opt-in) gravando na tabela `leads`.
 
-## Fase 4 — Landing Page Institucional, Refinamento de UX & Fluxo de Encerramento (Leads e Consentimento)
-- [ ] **Home Institucional (`/`):** Construir a landing page institucional de apresentação do Experiê para visitantes que acessam a URL base (`r.experie.guide`), mantendo o redirecionamento inteligente quando houver o parâmetro `?c=[hash]`.
-- [ ] **Desacoplamento do Encerramento (Prompt vs. UI):** Remover a solicitação direta de WhatsApp/e-mail do prompt conversacional do agente, eliminando mensagens duplicadas e deixando o encerramento limpo para o componente de interface.
-- [ ] **Refinamento de Layout do Card de Contato:** Aprimorar o design visual, tipografia e espaçamentos do componente `InterviewCompletedCard.tsx`.
-- [ ] **Auditoria e Modelagem de Consentimento:**
+## Fase 4 — Melhorias e Correções na UX, IU e conteúdo (Chat + Landing Page Institucional)
+> **Especificação da feature:** [`specs/features/2026-10-08-ux-ui-content-refinements/`](./features/2026-10-08-ux-ui-content-refinements/requirements.md) (Em andamento)
+
+- [ ] **Desacoplamento do Encerramento (Prompt vs. UI):** Corrigir bug de duplicidade da coleta de contato (está solicitando via agente e via UI). Remover a solicitação direta de WhatsApp/e-mail do prompt conversacional do agente, deixando o encerramento da conversa limpo, apenas com o agradecimento e card de contato.
+- [ ] **Melhoria no foco do componente de input de mensagem:** Após o envio, manter o cursor no campo de texto para permitir digitar a próxima mensagem sem clicar novamente.
+- [ ] **Refinamento de IU, UX e conteúdo do Card de Contato:** Revisar e fazer eventuais melhorias no design visual e conteúdo do componente `InterviewCompletedCard.tsx`.
+- [ ] **Refinamento de IU, UX e conteúdo da tela após conclusão da conversa:** Revisar e fazer eventuais melhorias no design visual e conteúdo da tela após conclusão da conversa.
+- [ ] **Validar captura do Consentimento do lead:**
   - Auditar o binding e envio do checkbox para garantir a gravação fiel do consentimento na tabela `leads` do Supabase.
-  - Avaliar divisão em dois checks (consentimento de dados da pesquisa vs. opt-in para novidades do Experiê).
+  - Avaliar divisão em dois checks (consentimento de dados da pesquisa vs. opt-in para novidades do Experie).
+- [ ] **Home Institucional (`/`):** Melhorias de UX, IU e conteúdo na landing page institucional de apresentação do Experie para visitantes que acessam a URL base (`r.experie.guide`), mantendo o redirecionamento inteligente quando houver o parâmetro `?c=[hash]`.
 
 ## Fase 5 — Entrada por Áudio & Transcrição
 - [ ] Implementar gravação de áudio no navegador mobile (HTML5 MediaRecorder API).
@@ -93,6 +97,5 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 
 ---
 
-## Backlog Vivo de Melhorias
-Para itens de calibração fina do agente, edge cases identificados em testes e melhorias contínuas, consulte:
-👉 [`specs/backlog.md`](./backlog.md)
+## Backlog
+Para ver as anotações de melhorias futuras, consulte [`specs/backlog.md`](./backlog.md)
