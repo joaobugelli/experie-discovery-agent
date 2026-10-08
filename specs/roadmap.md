@@ -67,12 +67,20 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Bloqueio de novos inputs ao concluir a entrevista (`conclude_interview` ou `max_turns`).
   - Card empático de agradecimento e formulário voluntário de contato (e-mail / WhatsApp + opt-in) gravando na tabela `leads`.
 
-## Fase 4 — Entrada por Áudio & Transcrição
+## Fase 4 — Landing Page Institucional, Refinamento de UX & Fluxo de Encerramento (Leads e Consentimento)
+- [ ] **Home Institucional (`/`):** Construir a landing page institucional de apresentação do Experiê para visitantes que acessam a URL base (`r.experie.guide`), mantendo o redirecionamento inteligente quando houver o parâmetro `?c=[hash]`.
+- [ ] **Desacoplamento do Encerramento (Prompt vs. UI):** Remover a solicitação direta de WhatsApp/e-mail do prompt conversacional do agente, eliminando mensagens duplicadas e deixando o encerramento limpo para o componente de interface.
+- [ ] **Refinamento de Layout do Card de Contato:** Aprimorar o design visual, tipografia e espaçamentos do componente `InterviewCompletedCard.tsx`.
+- [ ] **Auditoria e Modelagem de Consentimento:**
+  - Auditar o binding e envio do checkbox para garantir a gravação fiel do consentimento na tabela `leads` do Supabase.
+  - Avaliar divisão em dois checks (consentimento de dados da pesquisa vs. opt-in para novidades do Experiê).
+
+## Fase 5 — Entrada por Áudio & Transcrição
 - [ ] Implementar gravação de áudio no navegador mobile (HTML5 MediaRecorder API).
 - [ ] Criar pipeline de envio e transcrição de áudio com Gemini.
 - [ ] Integrar respostas em áudio transcritas diretamente no fluxo da conversa do chat.
 
-## Fase 5 — Teste Ponta a Ponta & Deploy
+## Fase 6 — Teste Ponta a Ponta & Deploy
 - [ ] Testar jornada completa simulando acesso por QR Code em smartphone.
 - [ ] Configurar variáveis de ambiente e deploy na **Vercel**.
 - [ ] Validar recebimento de traces no Langfuse e registros no Supabase em produção.
