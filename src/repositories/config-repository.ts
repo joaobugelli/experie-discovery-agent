@@ -8,6 +8,8 @@ export type MarkdownCategory =
   | 'contexts'
   | 'goals'
   | 'hypotheses'
+  | 'dynamics'
+  | 'roles'
   | 'templates';
 
 export interface ConfigRepository {

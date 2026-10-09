@@ -22,6 +22,8 @@ export const ResearchSchema = z.object({
   persona: z.string().min(1, 'Referência do arquivo de persona é obrigatória.'),
   context: z.string().min(1, 'Referência do arquivo de contexto é obrigatória.'),
   goals: z.string().min(1, 'Referência do arquivo de metas é obrigatória.'),
+  dynamics: z.string().default('conversation-dynamics-v1'),
+  role: z.string().default('role-discovery-v1'),
   max_turns: z.number().int().positive().default(20),
   show_onboarding: z.boolean().default(true),
   onboarding_config: OnboardingConfigSchema.optional(),
