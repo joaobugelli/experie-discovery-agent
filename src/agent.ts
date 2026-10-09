@@ -6,17 +6,8 @@ import { concludeInterviewTool, recordGoalProgressTool } from './tools/discovery
 
 dotenv.config();
 
-export function getGeminiApiKey(): string | undefined {
-  const rawKey =
-    process.env.GEMINI_API_KEY ||
-    process.env.GOOGLE_GENAI_API_KEY ||
-    process.env.GOOGLE_API_KEY;
-
-  if (!rawKey) return undefined;
-
-  // Limpa eventuais aspas ou espaços ao redor da chave
-  return rawKey.replace(/^['"]|['"]$/g, '').trim();
-}
+import { getGeminiApiKey } from './utils/gemini-keys';
+export { getGeminiApiKey };
 
 export interface CreateDiscoveryAgentParams {
   researchId?: string;

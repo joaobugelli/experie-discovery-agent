@@ -30,6 +30,7 @@
     "@ai-sdk/google": "^4.0.89",
     "@google/adk": "^2.2.0",
     "@google/adk-devtools": "^2.2.0",
+    "@google/genai": "^2.28.0",
     "@langfuse/otel": "^5.13.1",
     "@langfuse/tracing": "^5.13.1",
     "@opentelemetry/sdk-node": "^0.223.0",
