@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, Mic, Trash2, Check, Loader2 } from 'lucide-react';
+import { Send, Mic, Trash2, Check, Loader2, ArrowUp } from 'lucide-react';
 import { InterviewCompletedCard } from './InterviewCompletedCard';
 import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import { formatRecordingDisplay, validateAudioDuration } from '@/utils/audio-utils';
@@ -346,16 +346,16 @@ export function ChatContainer({
               </div>
             )}
 
-            <div className="bg-[#27272a] rounded-2xl sm:rounded-3xl px-3 py-1.5 border border-zinc-700/60 shadow-lg transition-all">
+            <div className="bg-[#27272a] rounded-3xl p-2.5 sm:p-3 border border-zinc-700/60 shadow-lg transition-all">
               {isRecording ? (
                 /* Estado Gravando Áudio */
-                <div className="flex items-center justify-between min-h-[42px] px-1 py-1">
+                <div className="flex items-center justify-between min-h-[46px] px-2 py-1">
                   {/* Botão Cancelar (Lixeira Vermelha) */}
                   <button
                     type="button"
                     onClick={cancelRecording}
                     title="Cancelar gravação"
-                    className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-950/40 rounded-full active:scale-95 transition-all"
+                    className="p-2 text-zinc-400 hover:text-red-400 hover:bg-red-950/40 rounded-full active:scale-95 transition-all cursor-pointer"
                   >
                     <Trash2 className="w-5 h-5 text-red-400" />
                   </button>
@@ -373,20 +373,21 @@ export function ChatContainer({
                     type="button"
                     onClick={handleFinishRecording}
                     title="Concluir gravação"
-                    className="w-8 h-8 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center transition-all shadow-md shadow-emerald-600/30 cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center transition-all shadow-md shadow-emerald-600/30 cursor-pointer"
                   >
                     <Check className="w-4 h-4 stroke-[2.5]" />
                   </button>
                 </div>
               ) : isTranscribing ? (
                 /* Estado Transcrevendo Áudio */
-                <div className="flex items-center justify-center gap-2.5 min-h-[42px] text-xs text-zinc-400 py-2">
+                <div className="flex items-center justify-center gap-2.5 min-h-[46px] text-xs text-zinc-400 py-2">
                   <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
                   <span>Transcrevendo áudio...</span>
                 </div>
               ) : (
-                /* Estado Normal (Digitação Manual / Revisão Pós-Transcrição) */
-                <form onSubmit={handleSendMessage} className="flex items-end gap-1">
+                /* Estado Normal: Form em Coluna (Texto de ponta a ponta + Botões embaixo) */
+                <form onSubmit={handleSendMessage} className="flex flex-col w-full">
+                  {/* Área Superior (Retângulo Vermelho): Textarea de ponta a ponta */}
                   <textarea
                     ref={textareaRef}
                     rows={1}
@@ -395,29 +396,35 @@ export function ChatContainer({
                     onKeyDown={handleKeyDown}
                     placeholder="Digite sua mensagem..."
                     disabled={isLoading}
-                    className="flex-1 bg-transparent px-2.5 py-2 text-sm text-white placeholder-zinc-400 outline-none focus:outline-none focus:ring-0 focus:border-transparent resize-none max-h-[130px] overflow-y-auto leading-relaxed break-words"
+                    className="w-full bg-transparent px-2 pt-1 pb-2 text-sm text-white placeholder-zinc-400 outline-none focus:outline-none focus:ring-0 focus:border-transparent resize-none max-h-[140px] overflow-y-auto leading-relaxed break-words"
                   />
 
-                  <div className="flex items-center gap-1.5 pb-1">
-                    {/* Botão Microfone para Iniciar Gravação */}
-                    <button
-                      type="button"
-                      onClick={handleStartRecording}
-                      disabled={isLoading}
-                      title="Gravar relato em áudio"
-                      className="p-1.5 text-zinc-400 hover:text-zinc-200 active:scale-95 transition-all disabled:opacity-40"
-                    >
-                      <Mic className="w-5 h-5" />
-                    </button>
+                  {/* Área Inferior (Retângulo Azul): Barra dedicada para ações */}
+                  <div className="flex items-center justify-between pt-1 px-1">
+                    <div />
 
-                    {/* Botão de Envio Circular Azul */}
-                    <button
-                      type="submit"
-                      disabled={isLoading || !inputValue.trim()}
-                      className="w-8 h-8 rounded-full bg-[#4f6bf5] hover:bg-[#435ce6] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      {/* Botão Microfone para Iniciar Gravação */}
+                      <button
+                        type="button"
+                        onClick={handleStartRecording}
+                        disabled={isLoading}
+                        title="Gravar relato em áudio"
+                        className="p-1.5 text-zinc-400 hover:text-zinc-200 active:scale-95 transition-all disabled:opacity-40 cursor-pointer"
+                      >
+                        <Mic className="w-5 h-5" />
+                      </button>
+
+                      {/* Botão de Envio Circular Azul com Seta para Cima */}
+                      <button
+                        type="submit"
+                        disabled={isLoading || !inputValue.trim()}
+                        title="Enviar mensagem"
+                        className="w-9 h-9 rounded-full bg-[#4f6bf5] hover:bg-[#435ce6] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
+                      >
+                        <ArrowUp className="w-4 h-4 stroke-[2.5]" />
+                      </button>
+                    </div>
                   </div>
                 </form>
               )}
