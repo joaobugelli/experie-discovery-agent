@@ -6,10 +6,12 @@
   "persona": "experie-brand-voice",
   "context": "context-mvp-v1",
   "goals": "goals-mvp-v1",
+  "dynamics": "conversation-dynamics-v1",
+  "role": "role-discovery-v1",
   "max_turns": 20,
   "show_onboarding": true,
   "onboarding_config": {
-    "title": "faça parte do começo do experie guide",
+    "title": "Faça parte do começo do experie guide",
     "description": "Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.\n\nQueremos ouvir como você aproveita sua cidade, começando pelas suas experiências gastronômicas. Suas histórias vão ajudar a construir esse projeto.",
     "component_text": "Converse com a IA do experie. Você pode encerrar quando quiser."
   },

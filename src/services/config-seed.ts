@@ -10,6 +10,8 @@ export interface ResearchSeedData {
     persona_ref: string;
     context_ref: string;
     goals_ref: string;
+    dynamics_ref: string;
+    role_ref: string;
     max_turns: number;
     show_onboarding: boolean;
     onboarding_config: unknown;
@@ -42,6 +44,8 @@ export class ConfigSeedGenerator {
           persona_ref: research.persona,
           context_ref: research.context,
           goals_ref: research.goals,
+          dynamics_ref: research.dynamics || 'conversation-dynamics-v1',
+          role_ref: research.role || 'role-discovery-v1',
           max_turns: research.max_turns,
           show_onboarding: research.show_onboarding,
           onboarding_config: research.onboarding_config ?? null,

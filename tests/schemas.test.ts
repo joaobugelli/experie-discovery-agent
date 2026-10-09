@@ -22,6 +22,8 @@ describe('Zod Schemas', () => {
     expect(parsed.id).toBe('research-problem-validation-v1');
     expect(parsed.max_turns).toBe(8);
     expect(parsed.show_onboarding).toBe(true);
+    expect(parsed.dynamics).toBe('conversation-dynamics-v1');
+    expect(parsed.role).toBe('role-discovery-v1');
   });
 
   it('deve validar pesquisa com configuração detalhada de onboarding', () => {

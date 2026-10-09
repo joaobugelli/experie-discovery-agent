@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { LocalFileConfigRepository } from '../src/repositories/config-repository.js';
 import { ConfigSeedGenerator } from '../src/services/config-seed.js';
 
@@ -11,6 +11,8 @@ describe('ConfigSeedGenerator', () => {
 
     expect(seed.researches).toHaveLength(1);
     expect(seed.researches[0].id).toBe('research-problem-validation-v1');
+    expect(seed.researches[0].dynamics_ref).toBe('conversation-dynamics-v1');
+    expect(seed.researches[0].role_ref).toBe('role-discovery-v1');
     expect(seed.researches[0].show_onboarding).toBe(true);
     expect(seed.researches[0].onboarding_config).not.toBeNull();
 

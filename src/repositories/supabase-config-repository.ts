@@ -34,6 +34,8 @@ export class SupabaseConfigRepository implements ConfigRepository {
       persona: data.persona_ref,
       context: data.context_ref,
       goals: data.goals_ref,
+      dynamics: data.dynamics_ref || 'conversation-dynamics-v1',
+      role: data.role_ref || 'role-discovery-v1',
       max_turns: data.max_turns,
       show_onboarding: data.show_onboarding,
       onboarding_config: data.onboarding_config ?? undefined,

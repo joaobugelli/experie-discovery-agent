@@ -10,6 +10,7 @@ describe('PromptCompiler', () => {
     const prompt = await compiler.compile('research-problem-validation-v1', { currentTurn: 1 });
 
     // 1. Verificar ordem das seções
+    const idxRole = prompt.indexOf('# Seu Papel');
     const idxGoals = prompt.indexOf('# 1. Objetivos do Discovery');
     const idxHypothesis = prompt.indexOf('# 2. Hipóteses para Serem Investigadas');
     const idxContext = prompt.indexOf('# 3. Contexto');
@@ -17,7 +18,8 @@ describe('PromptCompiler', () => {
     const idxPersona = prompt.indexOf('# 5. Identidade e Tom de Voz');
     const idxPacing = prompt.indexOf('# 6. Dinâmica da conversa e Encerramento');
 
-    expect(idxGoals).toBeGreaterThan(-1);
+    expect(idxRole).toBeGreaterThan(-1);
+    expect(idxGoals).toBeGreaterThan(idxRole);
     expect(idxHypothesis).toBeGreaterThan(idxGoals);
     expect(idxContext).toBeGreaterThan(idxHypothesis);
     expect(idxMethodology).toBeGreaterThan(idxContext);
@@ -39,5 +41,12 @@ describe('PromptCompiler', () => {
   it('deve permitir atualizar dinamicamente o turno atual (pacing)', async () => {
     const promptTurn5 = await compiler.compile('research-problem-validation-v1', { currentTurn: 5 });
     expect(promptTurn5).toContain('Turno atual: 5 de no máximo 20.');
+  });
+
+  it('deve compilar o System Prompt da pesquisa v2 com sucesso', async () => {
+    const promptV2 = await compiler.compile('research-problem-validation-v2', { currentTurn: 2 });
+    expect(promptV2).toContain('# 6. Dinâmica da conversa e Encerramento');
+    expect(promptV2).toContain('# Seu Papel');
+    expect(promptV2).not.toMatch(/\{\{([a-zA-Z0-9_]+)\}\}/);
   });
 });

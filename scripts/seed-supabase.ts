@@ -18,16 +18,23 @@ async function main() {
   const localRepo = new LocalFileConfigRepository();
   const seedGenerator = new ConfigSeedGenerator(localRepo);
 
-  console.log('📦 Carregando dados locais para seed...');
-  const seedData = await seedGenerator.generateSeed(
+  console.log('📦 Carregando dados locais para seed (v1 e v2)...');
+  const seedDataV1 = await seedGenerator.generateSeed(
     'research-problem-validation-v1',
     'demo-test'
   );
+  const seedDataV2 = await seedGenerator.generateSeed(
+    'research-problem-validation-v2',
+    'demo-test-v2'
+  );
 
-  console.log(`💾 Inserindo/atualizando pesquisa: ${seedData.researches[0].id}...`);
+  const allResearches = [...seedDataV1.researches, ...seedDataV2.researches];
+  const allCampaigns = [...seedDataV1.campaigns, ...seedDataV2.campaigns];
+
+  console.log('💾 Inserindo/atualizando pesquisas...');
   const { error: researchError } = await supabase
     .from('researches')
-    .upsert(seedData.researches, { onConflict: 'id' });
+    .upsert(allResearches, { onConflict: 'id' });
 
   if (researchError) {
     console.error('❌ Falha ao inserir pesquisa no Supabase:', researchError.message);
@@ -35,10 +42,10 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`💾 Inserindo/atualizando campanha: ${seedData.campaigns[0].hash_code}...`);
+  console.log('💾 Inserindo/atualizando campanhas...');
   const { error: campaignError } = await supabase
     .from('campaigns')
-    .upsert(seedData.campaigns, { onConflict: 'hash_code' });
+    .upsert(allCampaigns, { onConflict: 'hash_code' });
 
   if (campaignError) {
     console.error('❌ Falha ao inserir campanha no Supabase:', campaignError.message);
@@ -46,8 +53,8 @@ async function main() {
   }
 
   console.log('✅ Seed executado com sucesso no Supabase Dev!');
-  console.log(`- Pesquisa cadastrada: "${seedData.researches[0].title}" (${seedData.researches[0].id})`);
-  console.log(`- Campanha cadastrada: "${seedData.campaigns[0].campaign_name}" (hash: /c/${seedData.campaigns[0].hash_code})`);
+  console.log(`- V1: "${seedDataV1.researches[0].title}" -> /c/${seedDataV1.campaigns[0].hash_code}`);
+  console.log(`- V2: "${seedDataV2.researches[0].title}" -> /c/${seedDataV2.campaigns[0].hash_code}`);
 }
 
 main().catch((err) => {

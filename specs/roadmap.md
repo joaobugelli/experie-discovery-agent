@@ -79,12 +79,25 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Checkbox desmarcado por padrão com validação obrigatória no frontend e backend.
 - [x] **Home Institucional (`/`):** Melhorias de UX, IU e conteúdo na landing page institucional de apresentação do Experie para visitantes que acessam a URL base (`r.experie.guide`), mantendo o redirecionamento inteligente quando houver o parâmetro `?c=[hash]`.
 
-## Fase 5 — Entrada por Áudio & Transcrição
+## Fase 5 — Refinamento de Prompts e Teste de Modelos para avaliar qualidade da conversa (Concluído)
+> **Especificação da feature:** [`specs/features/2026-10-08-prompt-calibration-and-model-testing/`](./features/2026-10-08-prompt-calibration-and-model-testing/requirements.md) (Concluído)
+
+- [x] **Refinamento exploratório dos prompts:**
+  - Criação da suíte V2 e modularização de Papel/Missão (`config/roles/`) e Dinâmica (`config/dynamics/`).
+  - Refinamento do tom de voz e concisão (mensagens curtas de 1 a 2 frases estilo WhatsApp).
+  - Tratamento de edge cases e respostas a provocações (ex.: evitar textões explicativos).
+  - Ajuste fino da metodologia *The Mom Test* e condução investigativa focada em fatos passados.
+- [x] **Testes comparativos e análise qualitativa de modelos:**
+  - Avaliação de qualidade, profundidade das perguntas e naturalidade do diálogo entre diferentes modelos Gemini.
+  - Análise de impacto na latência percebida no chat mobile e consumo de tokens via Langfuse.
+  - **Decisão:** Manutenção do `gemini-3.1-flash-lite` pelo melhor equilíbrio de velocidade/latência em mobile e custo.
+
+## Fase 6 — Entrada por Áudio & Transcrição
 - [ ] Implementar gravação de áudio no navegador mobile (HTML5 MediaRecorder API).
 - [ ] Criar pipeline de envio e transcrição de áudio com Gemini.
 - [ ] Integrar respostas em áudio transcritas diretamente no fluxo da conversa do chat.
 
-## Fase 6 — Teste Ponta a Ponta & Deploy
+## Fase 7 — Teste Ponta a Ponta & Deploy
 - [ ] Testar jornada completa simulando acesso por QR Code em smartphone.
 - [ ] Configurar variáveis de ambiente e deploy na **Vercel**.
 - [ ] Validar recebimento de traces no Langfuse e registros no Supabase em produção.

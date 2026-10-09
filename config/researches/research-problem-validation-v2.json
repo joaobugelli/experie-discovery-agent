@@ -1,0 +1,22 @@
+{
+  "id": "research-problem-validation-v2",
+  "title": "Pesquisa para validação do problema do Experie - V2",
+  "hypothesis": "hypotheses-mvp-v2",
+  "methodology": "metodologia-the-mom-test-v2",
+  "persona": "experie-brand-voice-v2",
+  "context": "context-mvp-v2",
+  "goals": "goals-mvp-v2",
+  "dynamics": "conversation-dynamics-v2",
+  "role": "role-discovery-v2",
+  "max_turns": 30,
+  "show_onboarding": true,
+  "onboarding_config": {
+    "title": "Faça parte do começo do experie guide",
+    "description": "Estamos criando uma nova forma de descobrir e aproveitar experiências na sua própria cidade.\n\nConte como você descobre lugares e escolhe onde sair para comer. Suas histórias vão ajudar a construir esse projeto.",
+    "component_text": "Converse com a IA do experie. Você pode encerrar quando quiser."
+  },
+  "contact_capture": {
+    "enabled": true,
+    "prompt": "Quer ser um dos primeiros a conhecer o experie guide? Deixe seu contato para receber um convite de acesso antecipado."
+  }
+}
