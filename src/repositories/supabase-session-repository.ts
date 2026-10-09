@@ -103,7 +103,7 @@ export class SupabaseSessionRepository implements SessionRepository {
         role: message.role,
         content: message.content,
         turn_number: message.turn_number,
-        audio_url: message.audio_url ?? null,
+        input_type: message.input_type ?? 'text',
         trace_id: message.trace_id ?? null,
       })
       .select()

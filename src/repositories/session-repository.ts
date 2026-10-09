@@ -17,12 +17,14 @@ export interface Session {
   completed_at?: string | null;
 }
 
+export type MessageInputType = 'text' | 'audio';
+
 export interface Message {
   id?: string;
   session_id: string;
   role: MessageRole;
   content: string;
-  audio_url?: string | null;
+  input_type?: MessageInputType | null;
   turn_number: number;
   trace_id?: string | null;
   created_at?: string;

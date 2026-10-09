@@ -42,6 +42,7 @@ export function ChatContainer({
   const [isCompleted, setIsCompleted] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [audioFeedback, setAudioFeedback] = useState<string | null>(null);
+  const isAudioSourceRef = useRef(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -126,6 +127,7 @@ export function ChatContainer({
 
         const text = data.text?.trim();
         if (text) {
+          isAudioSourceRef.current = true;
           setInputValue((prev) => (prev ? `${prev.trim()}\n${text}` : text));
           // Dá foco no textarea para o usuário revisar e enviar
           setTimeout(() => {
@@ -201,6 +203,9 @@ export function ChatContainer({
       { id: userMessageId, role: 'user', content: trimmed },
     ];
 
+    const inputType = isAudioSourceRef.current ? 'audio' : 'text';
+    isAudioSourceRef.current = false;
+
     setMessages(newMessages);
     setInputValue('');
     if (textareaRef.current) {
@@ -215,6 +220,7 @@ export function ChatContainer({
         body: JSON.stringify({
           session_id: sessionId,
           message: trimmed,
+          input_type: inputType,
         }),
       });
 
@@ -392,7 +398,12 @@ export function ChatContainer({
                     ref={textareaRef}
                     rows={1}
                     value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
+                    onChange={(e) => {
+                      if (!e.target.value.trim()) {
+                        isAudioSourceRef.current = false;
+                      }
+                      setInputValue(e.target.value);
+                    }}
                     onKeyDown={handleKeyDown}
                     placeholder="Digite sua mensagem..."
                     disabled={isLoading}

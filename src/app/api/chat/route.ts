@@ -12,6 +12,7 @@ import { sanitizeAgentResponse } from '@/utils/sanitize-response';
 const ChatRequestSchema = z.object({
   session_id: z.string().uuid('session_id deve ser um UUID válido.'),
   message: z.string().min(1, 'A mensagem não pode ser vazia.'),
+  input_type: z.enum(['text', 'audio']).optional().default('text'),
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
@@ -108,15 +109,17 @@ export async function POST(request: Request): Promise<Response> {
       metadata: {
         current_turn: currentTurn,
         max_turns: research.max_turns,
+        input_type: payload.input_type,
         ...(payload.metadata ?? {}),
       },
     });
 
-    // 4. Salva a mensagem do usuário no Supabase JÁ associada ao trace_id
+    // 4. Salva a mensagem do usuário no Supabase JÁ associada ao trace_id e input_type
     await sessionRepo.addMessage({
       session_id: session.session_id,
       role: 'user',
       content: payload.message,
+      input_type: payload.input_type,
       turn_number: currentTurn,
       trace_id: traceId,
     });
@@ -227,6 +230,7 @@ export async function POST(request: Request): Promise<Response> {
       session_id: session.session_id,
       role: 'assistant',
       content: agentResponse,
+      input_type: 'text',
       turn_number: currentTurn,
       trace_id: traceId,
     });

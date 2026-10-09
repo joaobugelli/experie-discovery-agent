@@ -93,22 +93,25 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - **Decisão:** Manutenção do `gemini-3.1-flash-lite` pelo melhor equilíbrio de velocidade/latência em mobile e custo.
 
 ## Fase 6 — Entrada por Áudio & Transcrição
-> **Especificação da feature:** [`specs/features/2026-10-09-audio-input-transcription/`](./features/2026-10-09-audio-input-transcription/requirements.md) (Em andamento)
+> **Especificação da feature:** [`specs/features/2026-10-09-audio-input-transcription/`](./features/2026-10-09-audio-input-transcription/requirements.md) (Concluído)
 
-- [ ] **Melhoria no Campo de Mensagem (Auto-resize Vertical):**
-  - Substituição do input por `<textarea>` expansível verticalmente para cima (1 linha até ~120px-140px).
-  - Quebra de linha natural (`break-words`) e scroll interno suave para textos longos (tanto digitados quanto transcritos).
+- [x] **Melhoria no Campo de Mensagem (Auto-resize Vertical):**
+  - Substituição do input por `<textarea>` expansível verticalmente para cima (1 linha até ~140px).
+  - Quebra de linha natural (`break-words`), texto de ponta a ponta e barra dedicada inferior para botões de ação (Microfone e Seta para Cima).
   - Suporte a `Enter` para envio e `Shift + Enter` para quebra de linha.
-- [ ] **Gravação de Áudio Client (HTML5 MediaRecorder API):**
+- [x] **Gravação de Áudio Client (HTML5 MediaRecorder API):**
   - Criação do hook `useAudioRecorder` com suporte a codecs WebM (Android/Chrome) e MP4/AAC (iOS/Safari).
   - Duração máxima estrita de 3 minutos (03:00) com auto-stop e validação de duração mínima (> 1s).
   - Tratamento suave de permissão de microfone negada.
-- [ ] **Interface & Estados Visuais do Input de Chat:**
+- [x] **Interface & Estados Visuais do Input de Chat:**
   - Alternância de estados: Repouso (textarea + mic + botão azul de envio) ↔ Gravando (lixeira vermelha + timer pulsante + check verde) ↔ Transcrevendo (spinner animado).
   - Transcrição preenchendo o textarea com auto-resize e botão azul ativado para revisão antes do envio.
-- [ ] **Pipeline Serverless de Transcrição com Gemini (`/api/transcribe`):**
-  - Endpoint dedicado recebendo áudio em memória (zero storage) e chamando Gemini multimodal em PT-BR.
+- [x] **Pipeline Serverless de Transcrição com Gemini (`/api/transcribe`):**
+  - Endpoint dedicado recebendo áudio em memória (zero storage) e chamando Gemini multimodal em PT-BR via `@google/genai` com `gemini-3.1-flash-lite`.
   - Validação de mimetype, tamanho (limite 4.5 MB) e testes unitários automatizados.
+- [x] **Rastreabilidade de Origem (`input_type` no Supabase e Langfuse):**
+  - Substituição de `audio_url` por `input_type` na tabela `messages` do Supabase via migration SQL.
+  - Gravação automática de `'audio'` ou `'text'` conforme a origem da mensagem no chat e nos traces do Langfuse.
 
 ## Fase 7 — Teste Ponta a Ponta & Deploy
 - [ ] Testar jornada completa simulando acesso por QR Code em smartphone.

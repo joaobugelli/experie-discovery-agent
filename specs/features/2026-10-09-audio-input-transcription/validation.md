@@ -32,10 +32,15 @@
 - [x] **Auto-resize com Áudio:** O textarea se ajusta na altura para acomodar todo o texto transcrito.
 - [x] **Revisão e Envio:** O botão azul de envio fica ativo, permitindo ao respondente ler, editar se quiser e enviar normalmente para o agente.
 
+### 4. Rastreabilidade de Origem (`input_type`)
+- [x] Mensagens enviadas a partir de transcrição de áudio gravam `input_type = 'audio'`.
+- [x] Mensagens digitadas normalmente gravam `input_type = 'text'`.
+- [x] Substituição de `audio_url` por `input_type` na tabela `messages` via migration SQL.
+
 ## Revisão humana
-- [ ] **Experiência Mobile:** Validar em smartphone real ou modo responsivo móvel do DevTools (dimensões de iPhone e Android).
-- [ ] **Feedback Sonoro / Visual:** Indicador visual de gravação ativo (ponto vermelho pulsante) claro e perceptível.
-- [ ] **Fidelidade de Transcrição:** Falar termos e nomes paulistanos comuns (ex: Pinheiros, Augusta, delivery, pastel de feira) e atestar a qualidade e precisão do texto gerado pelo Gemini.
+- [x] **Experiência Mobile:** Validado com sucesso pelo usuário em smartphone/navegador móvel.
+- [x] **Feedback Sonoro / Visual:** Indicador visual de gravação e cronômetro aprovados.
+- [x] **Fidelidade de Transcrição:** Transcrição precisa do modelo Gemini com preenchimento natural no textarea aprovada pelo usuário.
 
 ## Evidências
 - **Typecheck:** `npm run typecheck` executado com 0 erros.
@@ -44,3 +49,4 @@
   - `tests/transcribe-api.test.ts` (5 testes)
   - Demais suítes de regressão (26 testes)
 - **Compilação de Produção:** `npm run build` gerou com sucesso as rotas estáticas e dinâmicas, incluindo a rota serverless `/api/transcribe`.
+- **Validação de Usuário:** Interface do chat e pipeline de transcrição testados e aprovados pelo usuário com feedback de excelente experiência.

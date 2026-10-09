@@ -60,6 +60,11 @@ O foco é permitir que os respondentes no smartphone compartilhem histórias e r
 - Retorno JSON: `{ text: string }`.
 - Se o áudio estiver completamente inaudível ou em silêncio, a API retorna mensagem indicando que não foi possível identificar fala clara.
 
+### 5. Identificação da Origem da Mensagem (`input_type` no Supabase e Langfuse)
+- Substituição da coluna `audio_url` pela coluna `input_type TEXT DEFAULT 'text'` na tabela `messages` do Supabase via migration SQL.
+- O frontend detecta se o texto enviado teve origem na transcrição de áudio e passa `input_type: 'audio'` na requisição para `/api/chat` (caso contrário, `'text'`).
+- A rota `/api/chat` persiste o `input_type` correspondente na tabela `messages` e repassa como metadado no trace do Langfuse para possibilitar filtros e análises de Customer Discovery.
+
 ---
 
 ## Restrições e decisões arquiteturais
