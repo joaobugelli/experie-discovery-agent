@@ -164,19 +164,34 @@ export class SupabaseSessionRepository implements SessionRepository {
   }
 
   async saveLead(lead: Lead): Promise<Lead> {
-    const { data, error } = await this.client
+    const payload: Record<string, unknown> = {
+      session_id: lead.session_id ?? null,
+      contact_type: lead.contact_type,
+      contact_value: lead.contact_value,
+      consent: lead.consent,
+      source: lead.source ?? 'chat',
+    };
+
+    let { data, error } = await this.client
       .from('leads')
-      .insert({
-        session_id: lead.session_id,
-        contact_type: lead.contact_type,
-        contact_value: lead.contact_value,
-        consent: lead.consent,
-      })
+      .insert(payload)
       .select()
       .single();
 
+    // Fallback defensivo: se a migration da coluna 'source' ainda não foi executada no Supabase
+    if (error && error.message.includes("'source'")) {
+      delete payload.source;
+      const retry = await this.client
+        .from('leads')
+        .insert(payload)
+        .select()
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
+
     if (error) {
-      throw new Error(`Falha ao salvar lead da sessão ${lead.session_id}: ${error.message}`);
+      throw new Error(`Falha ao salvar lead: ${error.message}`);
     }
 
     return data as Lead;

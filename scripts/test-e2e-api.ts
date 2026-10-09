@@ -10,10 +10,10 @@ async function main() {
   const homeRes = await fetch(`${baseUrl}/`);
   console.log(`Status GET /: ${homeRes.status}`);
   const homeText = await homeRes.text();
-  if (homeText.includes('Experiê')) {
-    console.log('✓ Home institucional carregada com sucesso contendo "Experiê".');
+  if (homeText.includes('experie guide') || homeText.includes('Experie')) {
+    console.log('✓ Home institucional carregada com sucesso contendo "Experie".');
   } else {
-    throw new Error('Home não contém o texto Experiê.');
+    throw new Error('Home não contém o texto Experie.');
   }
 
   // 2. Testa rota de Campanha /c/demo-test
@@ -21,7 +21,7 @@ async function main() {
   const campRes = await fetch(`${baseUrl}/c/demo-test`);
   console.log(`Status GET /c/demo-test: ${campRes.status}`);
   const campHtml = await campRes.text();
-  if (campHtml.includes('demo-test') || campHtml.includes('Experiê') || campHtml.includes('Pesquisa')) {
+  if (campHtml.includes('demo-test') || campHtml.includes('Experie') || campHtml.includes('experie') || campHtml.includes('Pesquisa')) {
     console.log('✓ Rota /c/demo-test respondeu com HTML válido.');
   } else {
     throw new Error('Campanha demo-test não retornou conteúdo esperado.');

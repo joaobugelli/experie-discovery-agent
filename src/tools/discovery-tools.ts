@@ -49,7 +49,7 @@ export const recordGoalProgressTool = new FunctionTool({
 export const concludeInterviewTool = new FunctionTool({
   name: 'conclude_interview',
   description:
-    'Conclui a entrevista de Customer Discovery quando as metas investigativas forem satisfatoriamente cobertas com fatos concretos ou quando o limite de turnos for atingido. Apresente na fala final um agradecimento cordial e a captura opcional de contato.',
+    'Conclui a entrevista de Customer Discovery quando as metas investigativas forem satisfatoriamente cobertas com fatos concretos ou quando o limite de turnos for atingido. Apresente na fala final um agradecimento cordial e sincero pelos insights.',
   parameters: z.object({
     status: z
       .enum(['completed', 'timed_out'])
@@ -59,13 +59,14 @@ export const concludeInterviewTool = new FunctionTool({
       .describe('Síntese concisa das principais descobertas, comportamentos e dores identificadas na conversa.'),
     contact_prompt_shown: z
       .boolean()
-      .describe('Indica se o convite amigável para captura opcional de contato foi apresentado na mensagem de despedida.'),
+      .optional()
+      .describe('Flag legada opcional (a interface web gerencia a captura de contato de forma dedicada).'),
   }),
   execute: ({ status, summary, contact_prompt_shown }) => {
     sessionConclusion = {
       status,
       summary,
-      contactPromptShown: contact_prompt_shown,
+      contactPromptShown: contact_prompt_shown ?? false,
       timestamp: new Date().toISOString(),
     };
     console.log(`[Discovery Tool] Entrevista encerrada (${status}): ${summary}`);

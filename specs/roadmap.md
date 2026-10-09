@@ -68,16 +68,16 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Card empático de agradecimento e formulário voluntário de contato (e-mail / WhatsApp + opt-in) gravando na tabela `leads`.
 
 ## Fase 4 — Melhorias e Correções na UX, IU e conteúdo (Chat + Landing Page Institucional)
-> **Especificação da feature:** [`specs/features/2026-10-08-ux-ui-content-refinements/`](./features/2026-10-08-ux-ui-content-refinements/requirements.md) (Em andamento)
+> **Especificação da feature:** [`specs/features/2026-10-08-ux-ui-content-refinements/`](./features/2026-10-08-ux-ui-content-refinements/requirements.md) (Concluído)
 
-- [ ] **Desacoplamento do Encerramento (Prompt vs. UI):** Corrigir bug de duplicidade da coleta de contato (está solicitando via agente e via UI). Remover a solicitação direta de WhatsApp/e-mail do prompt conversacional do agente, deixando o encerramento da conversa limpo, apenas com o agradecimento e card de contato.
-- [ ] **Melhoria no foco do componente de input de mensagem:** Após o envio, manter o cursor no campo de texto para permitir digitar a próxima mensagem sem clicar novamente.
-- [ ] **Refinamento de IU, UX e conteúdo do Card de Contato:** Revisar e fazer eventuais melhorias no design visual e conteúdo do componente `InterviewCompletedCard.tsx`.
-- [ ] **Refinamento de IU, UX e conteúdo da tela após conclusão da conversa:** Revisar e fazer eventuais melhorias no design visual e conteúdo da tela após conclusão da conversa.
-- [ ] **Validar captura do Consentimento do lead:**
+- [x] **Desacoplamento do Encerramento (Prompt vs. UI):** Corrigir bug de duplicidade da coleta de contato (está solicitando via agente e via UI). Remover a solicitação direta de WhatsApp/e-mail do prompt conversacional do agente, deixando o encerramento da conversa limpo, apenas com o agradecimento e card de contato.
+- [x] **Melhoria no foco do componente de input de mensagem:** Após o envio, manter o cursor no campo de texto para permitir digitar a próxima mensagem sem clicar novamente.
+- [x] **Refinamento de IU, UX e conteúdo do Card de Contato:** Revisar e fazer eventuais melhorias no design visual e conteúdo do componente `InterviewCompletedCard.tsx`.
+- [x] **Refinamento de IU, UX e conteúdo da tela após conclusão da conversa:** Revisar e fazer eventuais melhorias no design visual e conteúdo da tela após conclusão da conversa.
+- [x] **Validar captura do Consentimento do lead:**
   - Auditar o binding e envio do checkbox para garantir a gravação fiel do consentimento na tabela `leads` do Supabase.
-  - Avaliar divisão em dois checks (consentimento de dados da pesquisa vs. opt-in para novidades do Experie).
-- [ ] **Home Institucional (`/`):** Melhorias de UX, IU e conteúdo na landing page institucional de apresentação do Experie para visitantes que acessam a URL base (`r.experie.guide`), mantendo o redirecionamento inteligente quando houver o parâmetro `?c=[hash]`.
+  - Checkbox desmarcado por padrão com validação obrigatória no frontend e backend.
+- [x] **Home Institucional (`/`):** Melhorias de UX, IU e conteúdo na landing page institucional de apresentação do Experie para visitantes que acessam a URL base (`r.experie.guide`), mantendo o redirecionamento inteligente quando houver o parâmetro `?c=[hash]`.
 
 ## Fase 5 — Entrada por Áudio & Transcrição
 - [ ] Implementar gravação de áudio no navegador mobile (HTML5 MediaRecorder API).

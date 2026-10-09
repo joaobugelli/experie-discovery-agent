@@ -172,13 +172,14 @@ export async function POST(request: Request): Promise<Response> {
           }),
           conclude_interview: tool({
             description:
-              'Conclui a entrevista de Customer Discovery quando as metas forem satisfeitas ou ao atingir o limite de turnos.',
+              'Conclui a entrevista de Customer Discovery quando as metas forem satisfeitas ou ao atingir o limite de turnos. A fala do assistente deve trazer apenas um agradecimento cordial e sincero pelos relatos.',
             inputSchema: z.object({
               status: z.enum(['completed', 'timed_out']).describe('Status do encerramento.'),
               summary: z.string().describe('Síntese concisa das principais descobertas.'),
               contact_prompt_shown: z
                 .boolean()
-                .describe('Indica se o convite para captura opcional de contato foi apresentado.'),
+                .optional()
+                .describe('Flag opcional (a interface web exibe o card de contato automaticamente).'),
             }),
             execute: async ({ status: finishStatus, summary }) => {
               interviewConcluded = true;

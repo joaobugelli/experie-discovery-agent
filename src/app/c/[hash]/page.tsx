@@ -58,15 +58,13 @@ export default async function CampaignPage({ params }: CampaignPageProps) {
       </main>
     );
   } catch (error) {
+    console.error(`[CampaignPage Error] Falha ao resolver campanha "${hash}":`, error);
     return (
       <main className="min-h-dvh flex flex-col items-center justify-between p-6 max-w-md mx-auto w-full text-center safe-pt safe-pb">
-        <div className="w-full flex justify-center pt-8">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white">
-              <Compass className="w-4 h-4" />
-            </div>
-            <span className="font-semibold text-xl tracking-tight text-white">Experiê</span>
-          </div>
+        <div className="w-full flex justify-center pt-4">
+          <span className="font-urbanist lowercase text-lg font-semibold tracking-tight text-white select-none">
+            experie guide
+          </span>
         </div>
 
         <div className="flex flex-col items-center my-auto space-y-4 px-4">
@@ -74,20 +72,19 @@ export default async function CampaignPage({ params }: CampaignPageProps) {
             <AlertCircle className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-white">
-            Pesquisa indisponível
+            Não encontramos esta conversa
           </h1>
           <p className="text-zinc-400 text-sm leading-relaxed">
-            {(error as Error).message ||
-              'Não conseguimos encontrar esta campanha de pesquisa ou ela já foi encerrada.'}
+            Confira se o link está correto ou escaneie novamente o QR code para tentar acessar.
           </p>
         </div>
 
         <footer className="w-full pb-6">
           <Link
             href="/"
-            className="w-full py-3.5 px-6 rounded-2xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-200 font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+            className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-zinc-200 text-black font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg"
           >
-            Conhecer o Experiê
+            Ir para o início
           </Link>
         </footer>
       </main>

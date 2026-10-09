@@ -39,6 +39,14 @@ export function ChatContainer({
   const [isLoading, setIsLoading] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Auto-foco contínuo no campo de digitação após carregamentos
+  useEffect(() => {
+    if (!isLoading && !isCompleted) {
+      inputRef.current?.focus();
+    }
+  }, [isLoading, isCompleted]);
 
   // Se não recebemos initialMessage via prop, busca o histórico da sessão no servidor
   useEffect(() => {
@@ -213,43 +221,49 @@ export function ChatContainer({
       <footer className="sticky bottom-0 z-20 p-3.5 bg-black/95 backdrop-blur-md safe-pb">
         {isCompleted ? (
           <div className="py-2.5 px-4 text-center rounded-2xl bg-zinc-900/50 border border-zinc-800 text-xs text-zinc-400">
-            Esta conversa foi concluída. Obrigado por nos ajudar a construir o Experiê!
+            Esta conversa foi concluída. Obrigado por nos ajudar a construir o Experie!
           </div>
         ) : (
-          <form
-            onSubmit={handleSendMessage}
-            className="flex items-center bg-[#27272a] rounded-full px-3 py-1.5 border border-zinc-700/60 shadow-lg transition-all"
-          >
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Digite sua mensagem..."
-              disabled={isLoading}
-              className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder-zinc-400 outline-none focus:outline-none focus:ring-0 focus:border-transparent"
-            />
-
-            <div className="flex items-center gap-2 pr-1">
-              {/* Ícone de Microfone (preparado para Fase 4) */}
-              <button
-                type="button"
+          <div>
+            <form
+              onSubmit={handleSendMessage}
+              className="flex items-center bg-[#27272a] rounded-full px-3 py-1.5 border border-zinc-700/60 shadow-lg transition-all"
+            >
+              <input
+                ref={inputRef}
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Digite sua mensagem..."
                 disabled={isLoading}
-                title="Áudio em breve na Fase 4"
-                className="p-2 text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-40"
-              >
-                <Mic className="w-5 h-5" />
-              </button>
+                className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder-zinc-400 outline-none focus:outline-none focus:ring-0 focus:border-transparent"
+              />
 
-              {/* Botão de Envio Circular Azul/Índigo */}
-              <button
-                type="submit"
-                disabled={isLoading || !inputValue.trim()}
-                className="w-8 h-8 rounded-full bg-[#4f6bf5] hover:bg-[#435ce6] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
-              >
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </form>
+              <div className="flex items-center gap-2 pr-1">
+                {/* Ícone de Microfone (preparado para Fase 5) */}
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  title="Áudio em breve na Fase 5"
+                  className="p-2 text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-40"
+                >
+                  <Mic className="w-5 h-5" />
+                </button>
+
+                {/* Botão de Envio Circular Azul/Índigo */}
+                <button
+                  type="submit"
+                  disabled={isLoading || !inputValue.trim()}
+                  className="w-8 h-8 rounded-full bg-[#4f6bf5] hover:bg-[#435ce6] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </form>
+            <p className="text-[10px] text-zinc-500 text-center mt-2">
+              Esta conversa será salva para nos ajudar a construir o experie guide.
+            </p>
+          </div>
         )}
       </footer>
     </div>

@@ -65,10 +65,10 @@ export function OnboardingScreen({
         <button
           onClick={onStart}
           disabled={isLoading}
-          className="w-full py-4 px-6 rounded-2xl bg-[#3364E7] hover:bg-[#2b55c9] active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center transition-all shadow-lg shadow-[#3364E7]/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full py-4 px-6 rounded-2xl bg-white hover:bg-zinc-200 active:scale-[0.99] text-black font-semibold text-sm flex items-center justify-center transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {isLoading ? (
-            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-zinc-400 border-t-black rounded-full animate-spin" />
           ) : (
             <span>Começar</span>
           )}

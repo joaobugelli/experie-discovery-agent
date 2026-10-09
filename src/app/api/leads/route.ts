@@ -3,10 +3,13 @@ import { z } from 'zod';
 import { SupabaseSessionRepository } from '@/repositories/supabase-session-repository';
 
 const SaveLeadPayloadSchema = z.object({
-  session_id: z.string().uuid('ID de sessão inválido.'),
+  session_id: z.string().uuid('ID de sessão inválido.').nullable().optional(),
   contact_type: z.enum(['whatsapp', 'email']),
   contact_value: z.string().min(3, 'Contato não pode ser vazio.'),
-  consent: z.boolean().default(true),
+  consent: z.boolean().refine((val) => val === true, {
+    message: 'É necessário conceder o consentimento para prosseguir.',
+  }),
+  source: z.enum(['chat', 'home']).default('chat'),
 });
 
 export async function POST(request: Request): Promise<Response> {
@@ -28,10 +31,11 @@ export async function POST(request: Request): Promise<Response> {
     const sessionRepo = new SupabaseSessionRepository(supabase);
 
     const lead = await sessionRepo.saveLead({
-      session_id: payload.session_id,
+      session_id: payload.session_id ?? null,
       contact_type: payload.contact_type,
       contact_value: payload.contact_value.trim(),
       consent: payload.consent,
+      source: payload.source,
     });
 
     return Response.json({

@@ -75,7 +75,8 @@ class InMemorySessionRepository implements SessionRepository {
 
   async saveLead(lead: Lead): Promise<Lead> {
     const saved = { ...lead, id: 'lead-' + Date.now() };
-    this.leads.set(lead.session_id, saved);
+    const key = lead.session_id || saved.id;
+    this.leads.set(key, saved);
     return saved;
   }
 

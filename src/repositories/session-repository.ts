@@ -1,4 +1,4 @@
-﻿import { z } from 'zod';
+import { z } from 'zod';
 
 export type SessionStatus = 'in_progress' | 'completed' | 'abandoned';
 export type MessageRole = 'user' | 'assistant' | 'system';
@@ -39,10 +39,11 @@ export interface SessionGoal {
 
 export interface Lead {
   id?: string;
-  session_id: string;
+  session_id?: string | null;
   contact_type: ContactType;
   contact_value: string;
   consent: boolean;
+  source?: string | null;
   created_at?: string;
 }
 
