@@ -53,7 +53,7 @@ O foco é permitir que os respondentes no smartphone compartilhem histórias e r
 ### 4. Pipeline de Transcrição Serverless (`/api/transcribe`)
 - Endpoint POST `/api/transcribe` recebendo o áudio via `multipart/form-data`.
 - Validação no backend: presença do arquivo, verificação de tipo mime de áudio suportado e restrição de tamanho máximo de payload (até 4.5 MB).
-- Integração com o Google Gemini multimodal utilizando prompt de transcrição estrita:
+- Integração com o Google Gemini multimodal via `@google/genai` utilizando o modelo `gemini-3.1-flash-lite` (configurável via `TRANSCRIPTION_MODEL` no `.env`) com prompt de transcrição estrita:
   - Transcrição literal em Português do Brasil.
   - Preservação de termos locais, gírias paulistanas e nomes de bairros/restaurantes.
   - Proibição de inventar, resumir ou adicionar comentários: apenas a transcrição fiel da fala.

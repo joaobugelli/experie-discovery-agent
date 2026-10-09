@@ -1,13 +1,13 @@
 # Plan — Entrada por Áudio & Transcrição
 
 ## Grupo 1 — Backend & Pipeline de Transcrição (`/api/transcribe`)
-1. Implementar o serviço de transcrição (`src/services/transcription-service.ts` ou rota direta) utilizando o SDK do Google Gemini com suporte a áudio multimodal:
-   - Configurar prompt de transcrição estrita em Português do Brasil (sem resumos, interpretações ou alucinações).
+1. Instalar `@google/genai` e implementar o serviço de transcrição (`src/services/transcription-service.ts`) utilizando o SDK `@google/genai` com o modelo `gemini-3.1-flash-lite` (configurável via `TRANSCRIPTION_MODEL`):
+   - Configurar prompt de transcrição estrita em Português do Brasil (sem resumos, interpretações ou notas).
    - Suporte aos mimetypes: `audio/webm`, `audio/mp4`, `audio/m4a`, `audio/aac`, `audio/wav`, `audio/ogg`.
 2. Criar a rota de API `src/app/api/transcribe/route.ts`:
    - Extrair o arquivo de áudio de `formData`.
    - Validar presença do arquivo, tipo mime e teto de tamanho (máximo 4.5 MB).
-   - Converter o arquivo para Buffer/base64 e despachar para o modelo Gemini.
+   - Converter o arquivo para Buffer/base64 e despachar para o modelo Gemini via `transcription-service.ts`.
    - Retornar `{ text: string }` em caso de sucesso ou erro amigável (`400` para áudio inválido/vazio, `500` para falha de IA).
 3. Criar testes unitários para a rota/serviço de transcrição cobrindo sucesso, validações e erros.
 
