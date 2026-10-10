@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { Sparkles, Compass, Users } from 'lucide-react';
+import { Sparkles, ShieldCheck, Share2 } from 'lucide-react';
 import { HomeLeadCapture } from './components/HomeLeadCapture';
 
 interface HomePageProps {
@@ -17,21 +17,21 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const pilares = [
     {
       icon: Sparkles,
-      title: 'Curadoria autêntica',
+      title: 'Experiências que combinam com você',
       description:
-        'Uma seleção de cafés, restaurantes e espaços culturais a partir de experiências reais de quem vive a cidade.',
+        'Descubra lugares que combinam com seu estilo, seu bolso e seu momento, de um encontro a uma saída com amigos.',
     },
     {
-      icon: Compass,
-      title: 'Descobertas que combinam com você',
+      icon: ShieldCheck,
+      title: 'Recomendações em que você confia',
       description:
-        'Lugares para diferentes ocasiões, companhias e regiões de São Paulo.',
+        'Explore os lugares favoritos dos seus amigos e veja suas recomendações e opiniões para escolher seu próximo rolê.',
     },
     {
-      icon: Users,
-      title: 'Construído em comunidade',
+      icon: Share2,
+      title: 'Compartilhe suas descobertas',
       description:
-        'Histórias e indicações de quem explora a cidade ajudam a dar forma ao guia.',
+        'Conte suas experiências, troque indicações e inspire o próximo rolê de outras pessoas.',
     },
   ];
 
@@ -52,8 +52,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             Descubra novas experiências na sua própria cidade
           </h1>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg mx-auto">
-            Estamos criando o experie guide: um guia inteligente e colaborativo para descobrir
-            experiências gastronômicas pela cidade.
+            O experie guide é um guia inteligente e colaborativo que ajuda você a descobrir experiências gastronômicas, culturais e de lazer que combinam com você e a aproveitar mais a sua própria cidade.
           </p>
         </section>
 
@@ -88,10 +87,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* Bloco Informativo de Campanha Física / QR Code */}
         <section className="p-4 rounded-2xl bg-zinc-950/50 border border-zinc-800/60 text-xs text-zinc-400 text-center space-y-1">
           <p className="font-medium text-zinc-300">
-            Recebeu um convite físico ou QR Code?
+            Recebeu um QR code do experie?
           </p>
           <p className="text-[11px] text-zinc-500 leading-relaxed">
-            Acesse pelo link exclusivo da sua campanha para participar do nosso discovery.
+            Escaneie o código para conversar sobre suas experiências na cidade e ajudar a construir o experie guide.
           </p>
         </section>
       </main>

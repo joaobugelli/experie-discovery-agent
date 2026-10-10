@@ -76,9 +76,9 @@ export function HomeLeadCapture() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-semibold text-base text-white">Acesso antecipado</h3>
+            <h3 className="font-semibold text-base text-white">Seja um dos primeiros a ter acesso</h3>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Quer ser um dos primeiros a conhecer o experie guide? Deixe seu contato para receber um convite quando o acesso estiver disponível.
+              O experie guide ainda está em construção. Deixe seu contato para saber quando o acesso antecipado estiver disponível.
             </p>
           </div>
 

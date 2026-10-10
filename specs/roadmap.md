@@ -113,7 +113,21 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Substituição de `audio_url` por `input_type` na tabela `messages` do Supabase via migration SQL.
   - Gravação automática de `'audio'` ou `'text'` conforme a origem da mensagem no chat e nos traces do Langfuse.
 
-## Fase 7 — Teste Ponta a Ponta & Deploy
+## Fase 7 — Refinamento de Conteúdo & Copies da Home (Landing Page)
+> **Especificação da feature:** [`specs/features/2026-10-09-home-copy-refinements/`](./features/2026-10-09-home-copy-refinements/requirements.md) (Concluído)
+
+- [x] **Hero Section:** Atualizar subtítulo de apresentação com proposta ampliada (gastronômica, cultural e lazer).
+- [x] **Pilares de Proposta de Valor:**
+  - Pilar 1: Experiências que combinam com você.
+  - Pilar 2: Recomendações em que você confia.
+  - Pilar 3: Compartilhe suas descobertas.
+- [x] **Card de Captura de Lead (Acesso Antecipado):**
+  - Atualizar título ("Seja um dos primeiros a ter acesso") e texto de apoio ("O experie guide ainda está em construção...").
+  - Manter CTA "Quero acesso antecipado" e regras de consentimento.
+- [x] **Bloco de Convite Físico / QR Code:**
+  - Atualizar título ("Recebeu um QR code do experie?") e texto ("Escaneie o código para conversar sobre suas experiências na cidade e ajudar a construir o experie guide.").
+
+## Fase 8 — Teste Ponta a Ponta & Deploy
 - [ ] Testar jornada completa simulando acesso por QR Code em smartphone.
 - [ ] Configurar variáveis de ambiente e deploy na **Vercel**.
 - [ ] Validar recebimento de traces no Langfuse e registros no Supabase em produção.
