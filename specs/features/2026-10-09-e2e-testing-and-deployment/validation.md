@@ -32,3 +32,4 @@
 - **Testes Automatizados:** 43/43 testes passando via Vitest.
 - **Banco de Dados (Supabase PROD):** Projeto `experie-discovery-prod` provisionado em São Paulo com migrations e seed da campanha `k8m2p9x4` aplicados.
 - **Validação Mobile:** Conversa por texto e áudio executada em smartphone real, com transcrição funcional e persistência completa de leads.
+- **Sessão Validada em Produção (Langfuse & Supabase):** `f85ebb5e-43b8-4953-972d-ee3e5e081d09`.
