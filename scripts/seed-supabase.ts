@@ -27,9 +27,17 @@ async function main() {
     'research-problem-validation-v2',
     'demo-test-v2'
   );
+  const seedDataProd = await seedGenerator.generateSeed(
+    'research-problem-validation-v2',
+    'k8m2p9x4'
+  );
 
   const allResearches = [...seedDataV1.researches, ...seedDataV2.researches];
-  const allCampaigns = [...seedDataV1.campaigns, ...seedDataV2.campaigns];
+  const allCampaigns = [
+    ...seedDataV1.campaigns,
+    ...seedDataV2.campaigns,
+    ...seedDataProd.campaigns,
+  ];
 
   console.log('💾 Inserindo/atualizando pesquisas...');
   const { error: researchError } = await supabase
@@ -55,6 +63,7 @@ async function main() {
   console.log('✅ Seed executado com sucesso no Supabase Dev!');
   console.log(`- V1: "${seedDataV1.researches[0].title}" -> /c/${seedDataV1.campaigns[0].hash_code}`);
   console.log(`- V2: "${seedDataV2.researches[0].title}" -> /c/${seedDataV2.campaigns[0].hash_code}`);
+  console.log(`- Prod: "${seedDataProd.researches[0].title}" -> /c/${seedDataProd.campaigns[0].hash_code}`);
 }
 
 main().catch((err) => {

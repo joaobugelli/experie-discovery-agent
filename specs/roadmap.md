@@ -128,9 +128,14 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - Atualizar título ("Recebeu um QR code do experie?") e texto ("Escaneie o código para conversar sobre suas experiências na cidade e ajudar a construir o experie guide.").
 
 ## Fase 8 — Teste Ponta a Ponta & Deploy
-- [ ] Testar jornada completa simulando acesso por QR Code em smartphone.
-- [ ] Configurar variáveis de ambiente e deploy na **Vercel**.
-- [ ] Validar recebimento de traces no Langfuse e registros no Supabase em produção.
+> **Especificação da feature:** [`specs/features/2026-10-09-e2e-testing-and-deployment/`](./features/2026-10-09-e2e-testing-and-deployment/requirements.md) (Em andamento)
+
+- [ ] Validações técnicas e testes de edge cases (campanha inválida, sessão concluída, typecheck, build e unit tests).
+- [ ] Criação de campanha definitiva de produção com hash alfanumérica de 8 caracteres e seed no Supabase.
+- [ ] Simulação local ponta a ponta da jornada do respondente (mobile/QR code, texto, áudio, conclusão e lead).
+- [ ] Configuração de deploy contínuo na **Vercel** via repositório **GitHub** com variáveis de ambiente.
+- [ ] Configuração do domínio customizado `r.experie.guide` na GoDaddy (registro CNAME) e emissão de SSL.
+- [ ] Validação da jornada completa em smartphone real e auditoria no Langfuse Cloud e Supabase Cloud.
 
 ---
 

@@ -63,4 +63,52 @@ describe('ChatService Orchestrator', () => {
       })
     ).rejects.toThrow();
   });
+
+  it('deve inicializar sessão e processar turno usando a hash de produção k8m2p9x4', async () => {
+    const configRepo = new LocalFileConfigRepository();
+    const sessionRepo = new InMemorySessionRepository();
+    const promptCompiler = new PromptCompiler(configRepo);
+
+    const chatService = new ChatService({
+      configRepo,
+      sessionRepo,
+      promptCompiler,
+    });
+
+    const result = await chatService.processTurn({
+      hash_code: 'k8m2p9x4',
+      message: 'Costumo sair aos sábados com amigos para conhecer bares no centro.',
+    });
+
+    expect(result.session_id).toBeDefined();
+    expect(result.turn_number).toBe(1);
+    expect(result.system_prompt).toContain('The Mom Test');
+
+    const session = await sessionRepo.getSession(result.session_id);
+    expect(session?.research_id).toBe('research-problem-validation-v2');
+  });
+
+  it('deve lançar erro se a sessão já estiver com status completed', async () => {
+    const configRepo = new LocalFileConfigRepository();
+    const sessionRepo = new InMemorySessionRepository();
+    const promptCompiler = new PromptCompiler(configRepo);
+
+    const chatService = new ChatService({
+      configRepo,
+      sessionRepo,
+      promptCompiler,
+    });
+
+    const created = await sessionRepo.createSession({
+      research_id: 'research-problem-validation-v2',
+    });
+    await sessionRepo.updateSessionStatus(created.session_id, 'completed');
+
+    await expect(
+      chatService.processTurn({
+        session_id: created.session_id,
+        message: 'Ainda estou falando!',
+      })
+    ).rejects.toThrow('Esta sessão de entrevista já foi concluída.');
+  });
 });
