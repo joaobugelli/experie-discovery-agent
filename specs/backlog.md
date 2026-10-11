@@ -9,7 +9,7 @@ Ideias e melhorias ainda não priorizadas para implementação.
 - [ ] **Padronização do título da aba da página (Title Tag):** Alterar o título nos metadados em `src/app/layout.tsx` de *"Experie — Descubra São Paulo"* para apenas *"Experie Guide"*, garantindo consistência com a identidade da marca na aba do navegador.
 - [ ] **Rastreamento de disparo de tools no Langfuse:** Registrar explicitamente as chamadas e execuções de ferramentas (`record_goal_progress` e `conclude_interview`) como tool spans/events dentro do trace no Langfuse para permitir auditoria visual de quais metas foram registradas e quando o encerramento foi disparado.
 - [ ] **Padronização da nomenclatura de traces no Langfuse para agregação e analytics:** Substituir o padrão dinâmico atual (`interview-turn-{turnNumber}`) por um nome fixo e agrupável (`interview-turn`), mantendo o número do turno exclusivamente nos metadados ou tags. Isso permite que o Langfuse consolide métricas de latência média, custo e percentis entre todos os turnos de forma agregada no painel.
-- [ ] **Fonte Family: Inter:** Priorizado na [Fase 9 do Roadmap](./roadmap.md#fase-9--tipografia-global-inter--refinamento-de-pesos-visuais) (Spec: [`specs/features/2026-10-11-font-family-inter/`](./features/2026-10-11-font-family-inter/requirements.md)).
+- [x] **Fonte Family: Inter:** Concluído na [Fase 9 do Roadmap](./roadmap.md#fase-9--tipografia-global-inter--refinamento-de-pesos-visuais) (Spec: [`specs/features/2026-10-11-font-family-inter/`](./features/2026-10-11-font-family-inter/requirements.md)).
 
 
 ## Bugs e Correções

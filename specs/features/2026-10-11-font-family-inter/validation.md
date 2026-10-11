@@ -13,9 +13,9 @@
 - [x] Botões e componentes interativos mantêm contraste e hierarquia adequados (`font-medium` / `font-semibold`).
 
 ## Revisão humana
-- [ ] Inspeção visual da Home (`/`) em desktop e mobile: títulos, descrições dos pilares e formulário de lead.
-- [ ] Inspeção visual do Onboarding e do Chat (`/c/k8m2p9x4` ou `/preview`): balões de conversa do usuário e do agente, header, input de mensagem e card de conclusão.
-- [ ] Confirmação com o usuário sobre a adequação visual dos pesos e tamanhos antes do merge.
+- [x] Inspeção visual da Home (`/`) em desktop e mobile: títulos, descrições dos pilares e formulário de lead.
+- [x] Inspeção visual do Onboarding e do Chat (`/c/k8m2p9x4` ou `/preview`): balões de conversa do usuário e do agente, header, input de mensagem e card de conclusão.
+- [x] Confirmação com o usuário sobre a adequação visual dos pesos e tamanhos antes do merge (Aprovado).
 
 ## Evidências
 - **Typecheck:** `tsc --noEmit` executado com código 0 (sem erros).
