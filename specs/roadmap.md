@@ -137,6 +137,14 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 - [x] Configuração do domínio customizado `r.experie.guide` na GoDaddy (registro CNAME) e emissão de SSL.
 - [x] Validação da jornada completa em smartphone real e auditoria no Langfuse Cloud e Supabase Cloud.
 
+## Fase 9 — Tipografia Global: Inter & Refinamento de Pesos Visuais
+> **Especificação da feature:** [`specs/features/2026-10-11-font-family-inter/`](./features/2026-10-11-font-family-inter/requirements.md) (Em andamento)
+
+- [ ] Importar `Inter` via `next/font/google` e configurar como fonte sans global em `src/app/layout.tsx` e `src/app/globals.css`.
+- [ ] Preservar a fonte `Urbanist` exclusivamente para o logotipo textual (*"experie"*) sob a classe `.font-urbanist`.
+- [ ] Calibrar os pesos tipográficos nos componentes: títulos (`h1`, `h2`, `h3`) com referência em peso 500 (`font-medium`), parágrafos com peso 400 (`font-normal`) e botões com contraste adequado.
+- [ ] Validação técnica (typecheck e build) e validação visual das telas com o usuário.
+
 ---
 
 ## Próximos Passos (Pós-V1)
