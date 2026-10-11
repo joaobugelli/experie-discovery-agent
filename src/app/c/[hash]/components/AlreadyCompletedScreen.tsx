@@ -22,10 +22,10 @@ export function AlreadyCompletedScreen({ campaignName }: AlreadyCompletedScreenP
         <div className="w-14 h-14 rounded-full bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
           <CheckCircle2 className="w-7 h-7" />
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">
+        <h1 className="text-2xl font-medium tracking-tight text-white">
           Você já concluiu esta conversa!
         </h1>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-zinc-400 text-sm leading-relaxed font-normal">
           Obrigado por ajudar a construir o experie guide. Suas respostas foram salvas e vão contribuir para os próximos passos do projeto.
         </p>
       </div>

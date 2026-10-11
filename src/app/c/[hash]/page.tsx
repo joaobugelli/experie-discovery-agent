@@ -71,10 +71,10 @@ export default async function CampaignPage({ params }: CampaignPageProps) {
           <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-medium tracking-tight text-white">
             Não encontramos esta conversa
           </h1>
-          <p className="text-zinc-400 text-sm leading-relaxed">
+          <p className="text-zinc-400 text-sm leading-relaxed font-normal">
             Confira se o link está correto ou escaneie novamente o QR code para tentar acessar.
           </p>
         </div>

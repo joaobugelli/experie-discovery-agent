@@ -67,8 +67,8 @@ export function HomeLeadCapture() {
         <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 flex items-start gap-3 text-xs text-emerald-300">
           <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-400 mt-0.5" />
           <div className="space-y-1">
-            <p className="font-semibold text-white">Contato recebido!</p>
-            <p className="text-zinc-300">
+            <p className="font-medium text-white">Contato recebido!</p>
+            <p className="text-zinc-300 font-normal">
               Obrigado pelo interesse no experie guide. Vamos avisar você quando o acesso antecipado estiver disponível.
             </p>
           </div>
@@ -76,8 +76,8 @@ export function HomeLeadCapture() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-semibold text-base text-white">Seja um dos primeiros a ter acesso</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <h3 className="font-medium text-base text-white">Seja um dos primeiros a ter acesso</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed font-normal">
               O experie guide ainda está em construção. Deixe seu contato para saber quando o acesso antecipado estiver disponível.
             </p>
           </div>

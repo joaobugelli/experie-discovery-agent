@@ -73,10 +73,10 @@ export function InterviewCompletedCard({
   return (
     <div className="w-full my-6 p-5 rounded-3xl bg-zinc-950 border border-zinc-800/80 space-y-4 animate-fade-in shadow-xl">
       <div className="flex items-center">
-        <h3 className="font-semibold text-base text-white">Valeu pelo bate-papo!</h3>
+        <h3 className="font-medium text-base text-white">Valeu pelo bate-papo!</h3>
       </div>
 
-      <p className="text-xs text-zinc-300 leading-relaxed">
+      <p className="text-xs text-zinc-300 leading-relaxed font-normal">
         {contactPrompt ||
           'Quer ser um dos primeiros a conhecer o experie guide? Deixe seu contato para receber um convite de acesso antecipado.'}
       </p>

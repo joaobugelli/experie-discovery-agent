@@ -38,11 +38,11 @@ export function OnboardingScreen({
       {/* Conteúdo Central Acolhedor */}
       <div className="my-auto px-5 py-6 space-y-6">
         <div className="space-y-4">
-          <h1 className="text-[1.8rem] font-bold tracking-tight text-white leading-tight">
+          <h1 className="text-[1.8rem] font-medium tracking-tight text-white leading-tight">
             {title}
           </h1>
 
-          <div className="space-y-3 text-zinc-400 text-sm leading-relaxed">
+          <div className="space-y-3 text-zinc-400 text-sm leading-relaxed font-normal">
             {paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}

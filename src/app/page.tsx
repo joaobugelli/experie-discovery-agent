@@ -48,10 +48,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <main className="flex-1 w-full max-w-xl mx-auto px-6 py-4 space-y-8 text-center">
         {/* Hero Section */}
         <section className="space-y-4 pt-2">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
             Descubra novas experiências na sua própria cidade
           </h1>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg mx-auto">
+          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg mx-auto font-normal">
             O experie guide é um guia inteligente e colaborativo que ajuda você a descobrir experiências gastronômicas, culturais e de lazer que combinam com você e a aproveitar mais a sua própria cidade.
           </p>
         </section>
@@ -68,10 +68,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 <div className="w-8 h-8 rounded-xl bg-zinc-900 flex items-center justify-center text-zinc-200">
                   <Icon className="w-4 h-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-white tracking-tight">
+                <h2 className="text-sm font-medium text-white tracking-tight">
                   {pilar.title}
                 </h2>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
                   {pilar.description}
                 </p>
               </div>
