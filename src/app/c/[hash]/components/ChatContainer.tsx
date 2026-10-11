@@ -5,6 +5,7 @@ import { Send, Mic, Trash2, Check, Loader2, ArrowUp } from 'lucide-react';
 import { InterviewCompletedCard } from './InterviewCompletedCard';
 import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import { formatRecordingDisplay, validateAudioDuration } from '@/utils/audio-utils';
+import { isTouchDevice } from '@/utils/device-utils';
 
 export interface ChatMessage {
   id: string;
@@ -60,9 +61,9 @@ export function ChatContainer({
     adjustTextareaHeight();
   }, [inputValue, adjustTextareaHeight]);
 
-  // Auto-foco contínuo no campo de digitação após carregamentos
+  // Auto-foco contínuo no campo de digitação após carregamentos (apenas desktop / não-touch)
   useEffect(() => {
-    if (!isLoading && !isCompleted && !isTranscribing) {
+    if (!isLoading && !isCompleted && !isTranscribing && !isTouchDevice()) {
       textareaRef.current?.focus();
     }
   }, [isLoading, isCompleted, isTranscribing]);
@@ -129,10 +130,12 @@ export function ChatContainer({
         if (text) {
           isAudioSourceRef.current = true;
           setInputValue((prev) => (prev ? `${prev.trim()}\n${text}` : text));
-          // Dá foco no textarea para o usuário revisar e enviar
-          setTimeout(() => {
-            textareaRef.current?.focus();
-          }, 50);
+          // Dá foco no textarea para o usuário revisar e enviar (apenas em desktop / não-touch)
+          if (!isTouchDevice()) {
+            setTimeout(() => {
+              textareaRef.current?.focus();
+            }, 50);
+          }
         } else {
           setAudioFeedback('Não foi possível identificar fala clara no áudio. Pode tentar de novo?');
           setTimeout(() => setAudioFeedback(null), 4000);
@@ -210,6 +213,10 @@ export function ChatContainer({
     setInputValue('');
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
+      // No mobile / touch, fecha o teclado virtual imediatamente ao enviar
+      if (isTouchDevice()) {
+        textareaRef.current.blur();
+      }
     }
     setIsLoading(true);
 

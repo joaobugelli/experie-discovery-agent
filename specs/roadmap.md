@@ -137,13 +137,18 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 - [x] Configuração do domínio customizado `r.experie.guide` na GoDaddy (registro CNAME) e emissão de SSL.
 - [x] Validação da jornada completa em smartphone real e auditoria no Langfuse Cloud e Supabase Cloud.
 
-## Fase 9 — Tipografia Global: Inter & Refinamento de Pesos Visuais
-> **Especificação da feature:** [`specs/features/2026-10-11-font-family-inter/`](./features/2026-10-11-font-family-inter/requirements.md) (Concluído)
+## Fase 9 — Melhorias e ajustes finos de IU/UX e coleta dos dados
 
-- [x] Importar `Inter` via `next/font/google` e configurar como fonte sans global em `src/app/layout.tsx` e `src/app/globals.css`.
-- [x] Preservar a fonte `Urbanist` exclusivamente para o logotipo textual (*"experie"*) sob a classe `.font-urbanist`.
-- [x] Calibrar os pesos tipográficos nos componentes: títulos (`h1`, `h2`, `h3`) com referência em peso 500 (`font-medium`), parágrafos com peso 400 (`font-normal`) e botões com contraste adequado.
-- [x] Validação técnica (typecheck e build) e validação visual das telas com o usuário.
+- **Tipografia Global (Inter):** [`specs/features/2026-10-11-font-family-inter/`](./features/2026-10-11-font-family-inter/requirements.md) (Concluído)
+  - [x] Importar `Inter` via `next/font/google` e configurar como fonte sans global em `src/app/layout.tsx` e `src/app/globals.css`.
+  - [x] Preservar a fonte `Urbanist` exclusivamente para o logotipo textual (*"experie"*) sob a classe `.font-urbanist`.
+  - [x] Calibrar os pesos tipográficos nos componentes: títulos (`h1`, `h2`, `h3`) com referência em peso 500 (`font-medium`), parágrafos com peso 400 (`font-normal`) e botões com contraste adequado.
+  - [x] Validação técnica (typecheck e build) e validação visual das telas com o usuário.
+- **Desativar Auto-focus do Input no Mobile:** [`specs/features/2026-10-11-disable-mobile-autofocus/`](./features/2026-10-11-disable-mobile-autofocus/requirements.md) (Concluído)
+  - [x] Criação do utilitário `isTouchDevice()` seguro para SSR via `pointer: coarse` e fallbacks de touch.
+  - [x] Fechamento imediato do teclado virtual nativo via `blur()` ao enviar mensagem em dispositivos touch.
+  - [x] Condicionamento do foco contínuo pós-loading e pós-transcrição de áudio exclusivamente para dispositivos não-touch (desktop).
+  - [x] Testes unitários para `isTouchDevice` e validação de build sem regressões.
 
 ---
 
