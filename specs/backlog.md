@@ -6,7 +6,7 @@ Ideias e melhorias ainda não priorizadas para implementação.
 - *Nenhuma funcionalidade pendente de priorização no momento.*
 
 ## Melhorias
-- [ ] **Padronização do título da aba da página (Title Tag):** Alterar o título nos metadados em `src/app/layout.tsx` de *"Experie — Descubra São Paulo"* para apenas *"Experie Guide"*, garantindo consistência com a identidade da marca na aba do navegador.
+- [x] **Padronização do título da aba da página (Title Tag):** Concluído na [Fase 9 do Roadmap](./roadmap.md#fase-9--melhorias-e-ajustes-finos-de-iuux-e-coleta-dos-dados) (Spec: [`specs/features/2026-10-11-page-title-standardization/`](./features/2026-10-11-page-title-standardization/requirements.md)).
 - [ ] **Rastreamento de disparo de tools no Langfuse:** Registrar explicitamente as chamadas e execuções de tools (`record_goal_progress` e `conclude_interview`) como tool spans/events dentro do trace no Langfuse para permitir auditoria visual de quais metas foram registradas e quando o encerramento foi disparado. Dúvida: não sei qual a melhor forma de registrar, se é dentro do trace do turn ou como um trace separado.
 - [ ] **Padronização da nomenclatura de traces no Langfuse para agregação e analytics:** Substituir o padrão dinâmico atual (`interview-turn-{turnNumber}`) por um nome fixo e agrupável (`interview-turn`), mantendo o número do turno exclusivamente nos metadados já existentes atualmente (`current_turn`). Isso permite que o Langfuse consolide métricas de latência média, custo e percentis entre todos os turnos de forma agregada no painel.
 

@@ -154,6 +154,9 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - [x] Implementar auto-scroll resiliente a reajuste de viewport / fechamento de teclado móvel via `mainRef`, `visualViewport` listener e disparos temporizados.
   - [x] Garantir visibilidade desobstruída do indicador de loading e da última mensagem sem necessidade de rolagem manual.
   - [x] Validações técnicas (typecheck, tests, build) e funcionais em mobile e desktop.
+- **Padronização do Título da Aba (Title Tag):** [`specs/features/2026-10-11-page-title-standardization/`](./features/2026-10-11-page-title-standardization/requirements.md) (Concluído)
+  - [x] Alterar o metadado `title` raiz em `src/app/layout.tsx` para `'experie guide'`.
+  - [x] Validações técnicas (typecheck, build e suíte de testes unitários).
 
 ---
 

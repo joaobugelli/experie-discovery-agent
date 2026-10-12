@@ -15,7 +15,7 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-  title: 'Experie — Descubra São Paulo',
+  title: 'experie guide',
   description: 'Mapeando a vida gastronômica e cultural de São Paulo através de conversas reais.',
   icons: {
     icon: '/favicon.ico',
