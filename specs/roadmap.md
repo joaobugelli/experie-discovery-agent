@@ -149,6 +149,11 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - [x] Fechamento imediato do teclado virtual nativo via `blur()` ao enviar mensagem em dispositivos touch.
   - [x] Condicionamento do foco contínuo pós-loading e pós-transcrição de áudio exclusivamente para dispositivos não-touch (desktop).
   - [x] Testes unitários para `isTouchDevice` e validação de build sem regressões.
+- **Ajuste de Scroll e Visibilidade do Indicador de Loading/Digitando:** [`specs/features/2026-10-11-scroll-and-typing-indicator-visibility/`](./features/2026-10-11-scroll-and-typing-indicator-visibility/requirements.md) (Em andamento)
+  - [ ] Ajustar o espaçamento inferior e classes de rolagem da área de mensagens em `ChatContainer.tsx`.
+  - [ ] Implementar auto-scroll resiliente a reajuste de viewport / fechamento de teclado móvel.
+  - [ ] Garantir visibilidade desobstruída do indicador de loading e da última mensagem sem necessidade de rolagem manual.
+  - [ ] Validações técnicas (lint, typecheck, tests, build) e funcionais em mobile e desktop.
 
 ---
 

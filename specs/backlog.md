@@ -15,7 +15,7 @@ Ideias e melhorias ainda não priorizadas para implementação.
 ## Bugs e Correções
 - [ ] **Sincronização da tool `conclude_interview` com a despedida:** O agente às vezes gera a fala textual de agradecimento no turno final sem invocar a tool `conclude_interview` no mesmo turno, exigindo que o usuário envie mais uma mensagem (ex: "obrigado, até mais") para que a tool seja disparada e o `InterviewCompletedCard` de coleta de lead apareça. Investigar calibração de prompt ou detecção de intent/encerramento no backend para acionar a tool simultaneamente.
 - [x] **Desativar auto-focus do input após envio no mobile:** Concluído na [Fase 9 do Roadmap](./roadmap.md#fase-9--melhorias-e-ajustes-finos-de-iuux-e-coleta-dos-dados) (Spec: [`specs/features/2026-10-11-disable-mobile-autofocus/`](./features/2026-10-11-disable-mobile-autofocus/requirements.md)).
-- [ ] **Ajuste de scroll e visibilidade do indicador de loading/digitando:** Ao enviar uma mensagem, o indicador de "digitando..." (typing indicator / spinner) está ficando parcialmente encoberto atrás da barra fixa inferior de input. Ajustar o padding inferior da área de mensagens ou o scroll automático para garantir que o indicador apareça com folga acima da barra de texto.
+- [ ] **Ajuste de scroll e visibilidade do indicador de loading/digitando:** Em andamento na [Fase 9 do Roadmap](./roadmap.md#fase-9--melhorias-e-ajustes-finos-de-iuux-e-coleta-dos-dados) (Spec: [`specs/features/2026-10-11-scroll-and-typing-indicator-visibility/`](./features/2026-10-11-scroll-and-typing-indicator-visibility/requirements.md)).
 
 ## Ideias para explorar
 - [ ] Regras granulares de consentimento (pesquisa vs. marketing/novidades) no funil de captação de leads.
