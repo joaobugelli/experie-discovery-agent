@@ -46,6 +46,7 @@ export function ChatContainer({
   const isAudioSourceRef = useRef(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Auto-ajuste de altura dinâmica do textarea (cresce verticalmente para cima até ~130px)
@@ -95,14 +96,47 @@ export function ChatContainer({
     }
   }, [sessionId, initialMessage, messages.length]);
 
-  // Auto-scroll suave para a última mensagem
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  // Auto-scroll suave e robusto para a última mensagem / indicador de digitação
+  const scrollToBottom = useCallback((behavior: ScrollBehavior = 'smooth') => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo({
+        top: mainRef.current.scrollHeight,
+        behavior,
+      });
+    }
+    messagesEndRef.current?.scrollIntoView({ behavior, block: 'end' });
+  }, []);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, isLoading, isCompleted, isTranscribing]);
+    scrollToBottom('smooth');
+    // Em dispositivos móveis ou durante transições de layout (ex.: fechamento do teclado virtual,
+    // que leva de 250 a 300ms), disparar checagens temporizadas para garantir que a rolagem
+    // alcance o fim absoluto do container após a viewport estabilizar.
+    const t1 = setTimeout(() => scrollToBottom('smooth'), 100);
+    const t2 = setTimeout(() => scrollToBottom('smooth'), 300);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [messages, isLoading, isCompleted, isTranscribing, scrollToBottom]);
+
+  // Acompanha redimensionamentos da visualViewport no mobile (ex: teclado virtual abrindo/fechando)
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.visualViewport) return;
+
+    const handleViewportResize = () => {
+      if (isLoading) {
+        scrollToBottom('smooth');
+      }
+    };
+
+    const viewport = window.visualViewport;
+    viewport.addEventListener('resize', handleViewportResize);
+    return () => {
+      viewport.removeEventListener('resize', handleViewportResize);
+    };
+  }, [isLoading, scrollToBottom]);
 
   // Envia áudio para a rota de transcrição
   const processAudioBlob = useCallback(
@@ -219,6 +253,7 @@ export function ChatContainer({
       }
     }
     setIsLoading(true);
+    scrollToBottom('smooth');
 
     try {
       const res = await fetch('/api/chat', {
@@ -294,7 +329,7 @@ export function ChatContainer({
       </header>
 
       {/* Área de Mensagens com Scroll */}
-      <main className="flex-1 overflow-y-auto px-4 pt-24 pb-8 space-y-6">
+      <main ref={mainRef} className="flex-1 overflow-y-auto px-4 pt-24 pb-12 space-y-6">
         {messages.map((msg) => {
           const isUser = msg.role === 'user';
           return (
@@ -341,7 +376,7 @@ export function ChatContainer({
           />
         )}
 
-        <div ref={messagesEndRef} />
+        <div ref={messagesEndRef} className="h-2 scroll-mb-6" aria-hidden="true" />
       </main>
 
       {/* Input Inferior Flutuante com auto-resize e suporte a áudio */}
