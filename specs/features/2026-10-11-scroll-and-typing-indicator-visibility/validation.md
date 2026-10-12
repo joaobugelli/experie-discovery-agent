@@ -13,8 +13,8 @@
 - [x] **Sem regressão no textarea:** Textarea com múltiplas linhas ou gravação de áudio continuam funcionando sem afetar a estabilidade do chat.
 
 ## Revisão humana
-- [ ] Teste em dispositivo móvel real ou emulador com teclado virtual ativado.
-- [ ] Respiro visual consistente entre a última mensagem/loading e o footer.
+- [x] Teste em dispositivo móvel real ou emulador com teclado virtual ativado (Validado com sucesso pelo usuário em smartphone real).
+- [x] Respiro visual consistente entre a última mensagem/loading e o footer.
 
 ## Evidências
 - `npm run typecheck`: Sucesso sem erros de compilação TypeScript strict.

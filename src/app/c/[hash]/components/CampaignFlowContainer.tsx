@@ -85,10 +85,24 @@ export function CampaignFlowContainer({ campaign, research }: CampaignFlowContai
   if (step === 'loading') {
     return (
       <div className="flex-1 flex items-center justify-center p-6 text-zinc-400 text-sm">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <span>Carregando experiência...</span>
-        </div>
+        {errorMessage ? (
+          <div className="flex flex-col items-center gap-4 text-center max-w-xs">
+            <div className="p-3 rounded-xl bg-red-950/50 border border-red-800 text-xs text-red-300">
+              {errorMessage}
+            </div>
+            <button
+              onClick={startSession}
+              className="py-2.5 px-5 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs transition-all cursor-pointer shadow-md"
+            >
+              Tentar novamente
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+            <span>Carregando experiência...</span>
+          </div>
+        )}
       </div>
     );
   }
