@@ -375,16 +375,32 @@ async function main() {
 
   const jsonString = JSON.stringify(exportPayload, null, 2);
 
+  const defaultDir = path.resolve(process.cwd(), 'exports', 'langfuse');
+  await fs.mkdir(defaultDir, { recursive: true });
+
+  let resolvedPath: string;
   if (options.outputFile) {
-    const resolvedPath = path.resolve(process.cwd(), options.outputFile);
-    await fs.writeFile(resolvedPath, jsonString, 'utf-8');
-    console.log(`✅ Export JSON salvo com sucesso em: ${resolvedPath}`);
-    console.log(
-      `📊 Turnos exportados: ${exportPayload.total_turns_exported} | Chamadas de tools: ${exportPayload.total_tool_executions}`
-    );
+    // Se passar apenas um nome de arquivo (sem barra), salva dentro de exports/langfuse/
+    const hasDirectory =
+      options.outputFile.includes('/') || options.outputFile.includes('\\');
+    resolvedPath = hasDirectory
+      ? path.resolve(process.cwd(), options.outputFile)
+      : path.join(defaultDir, options.outputFile);
+    await fs.mkdir(path.dirname(resolvedPath), { recursive: true });
   } else {
-    console.log(jsonString);
+    const fileLabel = options.sessionId
+      ? `session-${options.sessionId}`
+      : options.traceId
+        ? `trace-${options.traceId}`
+        : `recent-${options.limit}`;
+    resolvedPath = path.join(defaultDir, `langfuse-export-${fileLabel}.json`);
   }
+
+  await fs.writeFile(resolvedPath, jsonString, 'utf-8');
+  console.log(`✅ Export JSON salvo com sucesso em: ${resolvedPath}`);
+  console.log(
+    `📊 Turnos exportados: ${exportPayload.total_turns_exported} | Chamadas de tools: ${exportPayload.total_tool_executions}`
+  );
 }
 
 const isDirectExecution =
