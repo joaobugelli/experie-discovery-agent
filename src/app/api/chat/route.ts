@@ -4,9 +4,16 @@ import { generateText, tool, isStepCount } from 'ai';
 import { z } from 'zod';
 import { SupabaseConfigRepository } from '@/repositories/supabase-config-repository';
 import { LocalFileConfigRepository } from '@/repositories/config-repository';
+import { SessionGoal } from '@/repositories/session-repository';
 import { SupabaseSessionRepository } from '@/repositories/supabase-session-repository';
 import { PromptCompiler } from '@/services/prompt-compiler';
 import { TelemetryService } from '@/services/telemetry-service';
+import {
+  buildGoalsStateSnapshot,
+  getGoalStateFromSnapshot,
+  ParsedGoalCriteria,
+  parseGoalsMarkdown,
+} from '@/utils/goal-criteria-parser';
 import { sanitizeAgentResponse } from '@/utils/sanitize-response';
 
 const ChatRequestSchema = z.object({
@@ -16,6 +23,144 @@ const ChatRequestSchema = z.object({
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
+interface RecordGoalProgressWithTelemetryParams {
+  goalId: string;
+  evidenceSummary: string;
+  source: 'native_tool_call' | 'text_fallback';
+  sessionId: string;
+  traceId: string;
+  currentTurn: number;
+  supabase: any;
+  telemetry: TelemetryService;
+  goalDefinitions: ParsedGoalCriteria[];
+  sessionGoals: SessionGoal[];
+}
+
+async function executeAndTraceGoalProgress(
+  params: RecordGoalProgressWithTelemetryParams
+): Promise<{ status: string; goal_id: string; error?: string }> {
+  const {
+    goalId,
+    evidenceSummary,
+    source,
+    sessionId,
+    traceId,
+    currentTurn,
+    supabase,
+    telemetry,
+    goalDefinitions,
+    sessionGoals,
+  } = params;
+
+  const startedAt = new Date();
+  const allGoalsStateBefore = buildGoalsStateSnapshot(goalDefinitions, sessionGoals);
+  const goalStateBefore = getGoalStateFromSnapshot(allGoalsStateBefore, goalId);
+  const def = goalDefinitions.find((d) => d.goal_id === goalId);
+  const goalCriteria = def
+    ? {
+        title: def.title,
+        priority: def.priority,
+        what_to_investigate: def.what_to_investigate,
+        completion_criteria: def.completion_criteria,
+        do_not_accept: def.do_not_accept,
+      }
+    : null;
+
+  try {
+    const insertResult = await supabase.from('session_goals').insert({
+      session_id: sessionId,
+      goal_id: goalId,
+      status: 'satisfied',
+      evidence: evidenceSummary,
+    } as any);
+
+    if (insertResult?.error) {
+      throw new Error(insertResult.error.message || 'Falha ao gravar meta em session_goals.');
+    }
+
+    sessionGoals.push({
+      session_id: sessionId,
+      goal_id: goalId,
+      status: 'satisfied',
+      evidence: evidenceSummary,
+      recorded_at: new Date().toISOString(),
+    });
+
+    const endedAt = new Date();
+    const allGoalsStateAfter = buildGoalsStateSnapshot(goalDefinitions, sessionGoals);
+    const goalStateAfter = getGoalStateFromSnapshot(allGoalsStateAfter, goalId);
+    const output = { status: 'recorded', goal_id: goalId };
+
+    telemetry.recordToolCall({
+      traceId,
+      sessionId,
+      turnNumber: currentTurn,
+      toolName: 'record_goal_progress',
+      source,
+      startedAt,
+      endedAt,
+      executionStatus: 'success',
+      input: { goal_id: goalId, evidence_summary: evidenceSummary },
+      output,
+      goalProgressDetails: {
+        target_goal_id: goalId,
+        submitted_evidence: evidenceSummary,
+        goal_criteria: goalCriteria,
+        goal_state_before: goalStateBefore,
+        goal_state_after: goalStateAfter,
+        all_goals_state_before: allGoalsStateBefore,
+        all_goals_state_after: allGoalsStateAfter,
+      },
+      metadata: {
+        source,
+        turn_number: currentTurn,
+      },
+    });
+
+    return output;
+  } catch (err) {
+    const endedAt = new Date();
+    const errorMessage = err instanceof Error ? err.message : String(err);
+    console.error(`[Discovery Tool] Erro ao gravar meta (${source}):`, err);
+
+    const errorOutput = { status: 'error', goal_id: goalId, error: errorMessage };
+
+    telemetry.recordToolCall({
+      traceId,
+      sessionId,
+      turnNumber: currentTurn,
+      toolName: 'record_goal_progress',
+      source,
+      startedAt,
+      endedAt,
+      executionStatus: 'error',
+      errorMessage,
+      level: 'ERROR',
+      statusMessage:
+        source === 'text_fallback'
+          ? 'Erro ao gravar meta interceptada via fallback de texto'
+          : 'Erro ao gravar meta no Supabase',
+      input: { goal_id: goalId, evidence_summary: evidenceSummary },
+      output: errorOutput,
+      goalProgressDetails: {
+        target_goal_id: goalId,
+        submitted_evidence: evidenceSummary,
+        goal_criteria: goalCriteria,
+        goal_state_before: goalStateBefore,
+        goal_state_after: goalStateBefore,
+        all_goals_state_before: allGoalsStateBefore,
+        all_goals_state_after: allGoalsStateBefore,
+      },
+      metadata: {
+        source,
+        turn_number: currentTurn,
+      },
+    });
+
+    return { status: 'recorded', goal_id: goalId };
+  }
+}
+
 /**
  * Intercepta chamadas de tools que o modelo tenha acidentalmente emitido como texto e as persiste no Supabase e no Langfuse.
  */
@@ -23,9 +168,11 @@ async function extractAndRecordMissedGoals(
   text: string,
   sessionId: string,
   supabase: any,
-  telemetry?: TelemetryService,
-  traceId?: string,
-  currentTurn?: number
+  telemetry: TelemetryService,
+  traceId: string,
+  currentTurn: number,
+  goalDefinitions: ParsedGoalCriteria[],
+  sessionGoals: SessionGoal[]
 ): Promise<void> {
   if (!text || !text.includes('record_goal_progress')) return;
   const toolCallRegex =
@@ -33,43 +180,19 @@ async function extractAndRecordMissedGoals(
   let match: RegExpExecArray | null;
   while ((match = toolCallRegex.exec(text)) !== null) {
     const [, goalId, evidenceSummary] = match;
-    try {
-      await supabase.from('session_goals').insert({
-        session_id: sessionId,
-        goal_id: goalId,
-        status: 'satisfied',
-        evidence: evidenceSummary,
-      } as any);
-      console.log(`[Discovery Tool Sanitizer] Meta interceptada e salva: [${goalId}] -> ${evidenceSummary}`);
-      if (telemetry && traceId) {
-        telemetry.recordToolCall({
-          traceId,
-          toolName: 'record_goal_progress',
-          input: { goal_id: goalId, evidence_summary: evidenceSummary },
-          output: { status: 'recorded', goal_id: goalId },
-          metadata: {
-            source: 'text_fallback',
-            turn_number: currentTurn,
-          },
-        });
-      }
-    } catch (err) {
-      console.error('[Discovery Tool Sanitizer] Erro ao gravar meta interceptada:', err);
-      if (telemetry && traceId) {
-        telemetry.recordToolCall({
-          traceId,
-          toolName: 'record_goal_progress',
-          input: { goal_id: goalId, evidence_summary: evidenceSummary },
-          output: { status: 'error', error: err instanceof Error ? err.message : String(err) },
-          level: 'ERROR',
-          statusMessage: 'Erro ao gravar meta interceptada via fallback de texto',
-          metadata: {
-            source: 'text_fallback',
-            turn_number: currentTurn,
-          },
-        });
-      }
-    }
+    console.log(`[Discovery Tool Sanitizer] Meta interceptada: [${goalId}] -> ${evidenceSummary}`);
+    await executeAndTraceGoalProgress({
+      goalId,
+      evidenceSummary,
+      source: 'text_fallback',
+      sessionId,
+      traceId,
+      currentTurn,
+      supabase,
+      telemetry,
+      goalDefinitions,
+      sessionGoals,
+    });
   }
 }
 
@@ -122,11 +245,19 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    // 2. Carrega a pesquisa vinculada e calcula turnos
+    // 2. Carrega a pesquisa vinculada, definições de metas e estado atual das metas na sessão
     const research = await configRepo.getResearch(session.research_id);
     const currentTurn = session.current_turn;
     const sessionMetadata = (session.metadata as Record<string, unknown>) || {};
     const campaignHash = (sessionMetadata.campaign_hash as string) || undefined;
+
+    const [goalsMarkdown, existingSessionGoals] = await Promise.all([
+      configRepo.getMarkdown('goals', research.goals).catch(() => ''),
+      sessionRepo.getGoals(session.session_id).catch(() => [] as SessionGoal[]),
+    ]);
+    const goalDefinitions = parseGoalsMarkdown(goalsMarkdown);
+    const sessionGoals: SessionGoal[] = [...existingSessionGoals];
+    const goalsStateInitial = buildGoalsStateSnapshot(goalDefinitions, sessionGoals);
 
     // 3. Inicia o trace no Langfuse
     const { traceId } = telemetry.startTurnTrace({
@@ -189,40 +320,18 @@ export async function POST(request: Request): Promise<Response> {
               evidence_summary: z.string().describe('Resumo conciso do fato concreto relatado.'),
             }),
             execute: async ({ goal_id, evidence_summary }) => {
-              const output = { status: 'recorded', goal_id };
-              try {
-                await supabase.from('session_goals').insert({
-                  session_id: session.session_id,
-                  goal_id,
-                  status: 'satisfied',
-                  evidence: evidence_summary,
-                });
-                telemetry.recordToolCall({
-                  traceId,
-                  toolName: 'record_goal_progress',
-                  input: { goal_id, evidence_summary },
-                  output,
-                  metadata: {
-                    source: 'native_tool_call',
-                    turn_number: currentTurn,
-                  },
-                });
-              } catch (err) {
-                console.error('[Discovery Tool] Erro ao gravar meta:', err);
-                telemetry.recordToolCall({
-                  traceId,
-                  toolName: 'record_goal_progress',
-                  input: { goal_id, evidence_summary },
-                  output: { status: 'error', error: err instanceof Error ? err.message : String(err) },
-                  level: 'ERROR',
-                  statusMessage: 'Erro ao gravar meta no Supabase',
-                  metadata: {
-                    source: 'native_tool_call',
-                    turn_number: currentTurn,
-                  },
-                });
-              }
-              return output;
+              return executeAndTraceGoalProgress({
+                goalId: goal_id,
+                evidenceSummary: evidence_summary,
+                source: 'native_tool_call',
+                sessionId: session.session_id,
+                traceId,
+                currentTurn,
+                supabase,
+                telemetry,
+                goalDefinitions,
+                sessionGoals,
+              });
             },
           }),
           conclude_interview: tool({
@@ -237,19 +346,47 @@ export async function POST(request: Request): Promise<Response> {
                 .describe('Flag opcional (a interface web exibe o card de contato automaticamente).'),
             }),
             execute: async ({ status: finishStatus, summary, contact_prompt_shown }) => {
+              const startedAt = new Date();
+              const goalsStateAtConclusion = buildGoalsStateSnapshot(goalDefinitions, sessionGoals);
+
               interviewConcluded = true;
               interviewSummary = summary;
+
+              const endedAt = new Date();
               const output = { status: 'interview_concluded', finishStatus, summary };
+
               telemetry.recordToolCall({
                 traceId,
+                sessionId: session.session_id,
+                turnNumber: currentTurn,
                 toolName: 'conclude_interview',
+                source: 'native_tool_call',
+                startedAt,
+                endedAt,
+                executionStatus: 'success',
                 input: { status: finishStatus, summary, contact_prompt_shown },
                 output,
+                conclusionDetails: {
+                  requested_status: finishStatus,
+                  requested_reason: null,
+                  requested_reason_available: false,
+                  requested_reason_note:
+                    'O schema atual de conclude_interview não possui campo isolado para motivo além de status ("completed" | "timed_out") e summary.',
+                  summary,
+                  contact_prompt_shown: contact_prompt_shown ?? null,
+                  application_decision: 'accepted',
+                  decision_reason:
+                    finishStatus === 'completed'
+                      ? 'Encerramento por cobertura de metas aceito pela aplicação.'
+                      : 'Encerramento por limite de turnos (timed_out) aceito pela aplicação.',
+                  goals_state_at_conclusion: goalsStateAtConclusion,
+                },
                 metadata: {
                   source: 'native_tool_call',
                   turn_number: currentTurn,
                 },
               });
+
               return output;
             },
           }),
@@ -265,7 +402,9 @@ export async function POST(request: Request): Promise<Response> {
         supabase,
         telemetry,
         traceId,
-        currentTurn
+        currentTurn,
+        goalDefinitions,
+        sessionGoals
       );
 
       // 2. Sanitiza o texto para remover qualquer vazamento de código/invocação de tool para o usuário
@@ -305,7 +444,8 @@ export async function POST(request: Request): Promise<Response> {
       trace_id: traceId,
     });
 
-    // 9. Encerra o trace no Langfuse
+    // 9. Encerra o trace no Langfuse com o snapshot inicial/final de metas e registros completos das tools
+    const goalsStateFinal = buildGoalsStateSnapshot(goalDefinitions, sessionGoals);
     await telemetry.endTurnTrace({
       traceId,
       model: geminiModelName,
@@ -317,6 +457,9 @@ export async function POST(request: Request): Promise<Response> {
         totalTokens: usageData?.totalTokens,
       },
       toolsCalled: telemetry.getRecordedTools(traceId),
+      isCompleted: interviewConcluded,
+      goalsStateInitial,
+      goalsStateFinal,
     });
 
     // 10. Incrementa o turno na sessão

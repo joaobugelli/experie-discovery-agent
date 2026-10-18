@@ -162,6 +162,12 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
   - [x] Criar `TelemetryService.recordToolCall()` gerando observations filhas do tipo `tool` (`asType: 'tool'`) vinculadas ao trace ativo do turno.
   - [x] Instrumentar `record_goal_progress` e `conclude_interview` em `/api/chat` (incluindo o fallback de texto `extractAndRecordMissedGoals` com `source: 'text_fallback'`) e preencher `metadata.tools_called`.
   - [x] Validações técnicas (typecheck, suíte de testes unitários e build).
+- **Detalhamento de Atributos, Estado de Metas e Exportação JSON das Tools no Langfuse:** [`specs/features/2026-10-18-langfuse-tool-telemetry-details/`](./features/2026-10-18-langfuse-tool-telemetry-details/requirements.md) (Concluído)
+  - [x] Criar parser de critérios de metas (`src/utils/goal-criteria-parser.ts`) compatível com `v1`, `v2` e `v3` e construtor de snapshots antes/depois (`GoalsStateSnapshot`).
+  - [x] Enriquecer `TelemetryService` com `ToolExecutionRecord` (IDs de correlação, ordem de execução, timestamps de início/fim, status de execução, estado das metas antes/depois, motivo/decisão de conclusão) e `DISCOVERY_TOOL_SCHEMAS`.
+  - [x] Embutir `tool_executions`, `tool_schemas`, `goals_state_initial` e `goals_state_final` no trace principal do turno e nas observations filhas em `/api/chat`.
+  - [x] Criar script CLI `npm run telemetry:export` (`scripts/export-langfuse-traces.ts`) para exportação JSON estruturada de traces e observations filhas.
+  - [x] Validações técnicas (typecheck, suíte de testes unitários e build).
 
 ---
 
