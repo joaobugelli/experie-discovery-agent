@@ -17,12 +17,15 @@ const ChatRequestSchema = z.object({
 });
 
 /**
- * Intercepta chamadas de tools que o modelo tenha acidentalmente emitido como texto e as persiste no Supabase.
+ * Intercepta chamadas de tools que o modelo tenha acidentalmente emitido como texto e as persiste no Supabase e no Langfuse.
  */
 async function extractAndRecordMissedGoals(
   text: string,
   sessionId: string,
-  supabase: any
+  supabase: any,
+  telemetry?: TelemetryService,
+  traceId?: string,
+  currentTurn?: number
 ): Promise<void> {
   if (!text || !text.includes('record_goal_progress')) return;
   const toolCallRegex =
@@ -38,8 +41,34 @@ async function extractAndRecordMissedGoals(
         evidence: evidenceSummary,
       } as any);
       console.log(`[Discovery Tool Sanitizer] Meta interceptada e salva: [${goalId}] -> ${evidenceSummary}`);
+      if (telemetry && traceId) {
+        telemetry.recordToolCall({
+          traceId,
+          toolName: 'record_goal_progress',
+          input: { goal_id: goalId, evidence_summary: evidenceSummary },
+          output: { status: 'recorded', goal_id: goalId },
+          metadata: {
+            source: 'text_fallback',
+            turn_number: currentTurn,
+          },
+        });
+      }
     } catch (err) {
       console.error('[Discovery Tool Sanitizer] Erro ao gravar meta interceptada:', err);
+      if (telemetry && traceId) {
+        telemetry.recordToolCall({
+          traceId,
+          toolName: 'record_goal_progress',
+          input: { goal_id: goalId, evidence_summary: evidenceSummary },
+          output: { status: 'error', error: err instanceof Error ? err.message : String(err) },
+          level: 'ERROR',
+          statusMessage: 'Erro ao gravar meta interceptada via fallback de texto',
+          metadata: {
+            source: 'text_fallback',
+            turn_number: currentTurn,
+          },
+        });
+      }
     }
   }
 }
@@ -160,6 +189,7 @@ export async function POST(request: Request): Promise<Response> {
               evidence_summary: z.string().describe('Resumo conciso do fato concreto relatado.'),
             }),
             execute: async ({ goal_id, evidence_summary }) => {
+              const output = { status: 'recorded', goal_id };
               try {
                 await supabase.from('session_goals').insert({
                   session_id: session.session_id,
@@ -167,10 +197,32 @@ export async function POST(request: Request): Promise<Response> {
                   status: 'satisfied',
                   evidence: evidence_summary,
                 });
+                telemetry.recordToolCall({
+                  traceId,
+                  toolName: 'record_goal_progress',
+                  input: { goal_id, evidence_summary },
+                  output,
+                  metadata: {
+                    source: 'native_tool_call',
+                    turn_number: currentTurn,
+                  },
+                });
               } catch (err) {
                 console.error('[Discovery Tool] Erro ao gravar meta:', err);
+                telemetry.recordToolCall({
+                  traceId,
+                  toolName: 'record_goal_progress',
+                  input: { goal_id, evidence_summary },
+                  output: { status: 'error', error: err instanceof Error ? err.message : String(err) },
+                  level: 'ERROR',
+                  statusMessage: 'Erro ao gravar meta no Supabase',
+                  metadata: {
+                    source: 'native_tool_call',
+                    turn_number: currentTurn,
+                  },
+                });
               }
-              return { status: 'recorded', goal_id };
+              return output;
             },
           }),
           conclude_interview: tool({
@@ -184,10 +236,21 @@ export async function POST(request: Request): Promise<Response> {
                 .optional()
                 .describe('Flag opcional (a interface web exibe o card de contato automaticamente).'),
             }),
-            execute: async ({ status: finishStatus, summary }) => {
+            execute: async ({ status: finishStatus, summary, contact_prompt_shown }) => {
               interviewConcluded = true;
               interviewSummary = summary;
-              return { status: 'interview_concluded', finishStatus, summary };
+              const output = { status: 'interview_concluded', finishStatus, summary };
+              telemetry.recordToolCall({
+                traceId,
+                toolName: 'conclude_interview',
+                input: { status: finishStatus, summary, contact_prompt_shown },
+                output,
+                metadata: {
+                  source: 'native_tool_call',
+                  turn_number: currentTurn,
+                },
+              });
+              return output;
             },
           }),
         },
@@ -196,7 +259,14 @@ export async function POST(request: Request): Promise<Response> {
       agentResponse = aiResult.text;
 
       // 1. Intercepta e salva qualquer meta que o modelo tenha acidentalmente emitido como texto
-      await extractAndRecordMissedGoals(agentResponse, session.session_id, supabase);
+      await extractAndRecordMissedGoals(
+        agentResponse,
+        session.session_id,
+        supabase,
+        telemetry,
+        traceId,
+        currentTurn
+      );
 
       // 2. Sanitiza o texto para remover qualquer vazamento de código/invocação de tool para o usuário
       agentResponse = sanitizeAgentResponse(agentResponse);
@@ -246,6 +316,7 @@ export async function POST(request: Request): Promise<Response> {
         outputTokens: usageData?.completionTokens,
         totalTokens: usageData?.totalTokens,
       },
+      toolsCalled: telemetry.getRecordedTools(traceId),
     });
 
     // 10. Incrementa o turno na sessão

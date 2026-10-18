@@ -157,6 +157,11 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 - **Padronização do Título da Aba (Title Tag):** [`specs/features/2026-10-11-page-title-standardization/`](./features/2026-10-11-page-title-standardization/requirements.md) (Concluído)
   - [x] Alterar o metadado `title` raiz em `src/app/layout.tsx` para `'experie guide'`.
   - [x] Validações técnicas (typecheck, build e suíte de testes unitários).
+- **Rastreamento de Disparo de Tools e Padronização de Traces no Langfuse:** [`specs/features/2026-10-18-langfuse-tool-tracing/`](./features/2026-10-18-langfuse-tool-tracing/requirements.md) (Concluído)
+  - [x] Padronizar o nome do trace de turno no Langfuse para `'interview-turn'` (mantendo `turn_number` nos metadados).
+  - [x] Criar `TelemetryService.recordToolCall()` gerando observations filhas do tipo `tool` (`asType: 'tool'`) vinculadas ao trace ativo do turno.
+  - [x] Instrumentar `record_goal_progress` e `conclude_interview` em `/api/chat` (incluindo o fallback de texto `extractAndRecordMissedGoals` com `source: 'text_fallback'`) e preencher `metadata.tools_called`.
+  - [x] Validações técnicas (typecheck, suíte de testes unitários e build).
 
 ---
 

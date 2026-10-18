@@ -47,6 +47,24 @@ async function main() {
 
   console.log(`- Trace iniciado com ID: ${traceId}`);
 
+  // Registra uma chamada de tool simulada como observation filha
+  telemetry.recordToolCall({
+    traceId,
+    toolName: 'record_goal_progress',
+    input: {
+      goal_id: 'frequencia-restaurantes',
+      evidence_summary: 'Sai para jantar fora toda sexta-feira em Pinheiros.',
+    },
+    output: {
+      status: 'recorded',
+      goal_id: 'frequencia-restaurantes',
+    },
+    metadata: {
+      source: 'native_tool_call',
+      turn_number: 1,
+    },
+  });
+
   // Encerra com uma geração simulada
   await telemetry.endTurnTrace({
     traceId,
@@ -58,7 +76,7 @@ async function main() {
       outputTokens: 8,
       totalTokens: 23,
     },
-    toolsCalled: ['record_goal_progress'],
+    toolsCalled: telemetry.getRecordedTools(traceId),
   });
 
   await telemetry.shutdown();

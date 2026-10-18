@@ -31,11 +31,22 @@ export interface EndTurnTraceInput {
   toolsCalled?: string[];
 }
 
+export interface RecordToolCallInput {
+  traceId: string;
+  toolName: string;
+  input: unknown;
+  output?: unknown;
+  level?: 'DEBUG' | 'DEFAULT' | 'WARNING' | 'ERROR';
+  statusMessage?: string;
+  metadata?: Record<string, unknown>;
+}
+
 export class TelemetryService {
   private processor: LangfuseSpanProcessor | null = null;
   private sdk: NodeSDK | null = null;
   private isEnabled: boolean;
   private activeSpans: Map<string, ReturnType<typeof startObservation>> = new Map();
+  private recordedToolsByTrace: Map<string, string[]> = new Map();
 
   constructor(config?: TelemetryConfig) {
     const publicKey = config?.publicKey ?? process.env.LANGFUSE_PUBLIC_KEY;
@@ -66,7 +77,9 @@ export class TelemetryService {
 
   startTurnTrace(input: StartTurnTraceInput): { traceId: string } {
     if (!this.processor) {
-      return { traceId: `mock-trace-${input.sessionId}-${input.turnNumber}` };
+      const mockTraceId = `mock-trace-${input.sessionId}-${input.turnNumber}`;
+      this.recordedToolsByTrace.set(mockTraceId, []);
+      return { traceId: mockTraceId };
     }
 
     let traceId = `trace-${Date.now()}`;
@@ -87,19 +100,56 @@ export class TelemetryService {
         },
       },
       () => {
-        const span = startObservation(`interview-turn-${input.turnNumber}`, {
+        const span = startObservation('interview-turn', {
           input: { message: input.userMessage },
         });
 
         traceId = span.traceId || traceId;
         this.activeSpans.set(traceId, span);
+        this.recordedToolsByTrace.set(traceId, []);
       }
     );
 
     return { traceId };
   }
 
+  recordToolCall(input: RecordToolCallInput): void {
+    const tools = this.recordedToolsByTrace.get(input.traceId) ?? [];
+    tools.push(input.toolName);
+    this.recordedToolsByTrace.set(input.traceId, tools);
+
+    if (!this.processor) {
+      return;
+    }
+
+    const parentSpan = this.activeSpans.get(input.traceId);
+    if (!parentSpan) {
+      return;
+    }
+
+    const toolObservation = parentSpan.startObservation(
+      input.toolName,
+      {
+        input: input.input,
+        output: input.output,
+        level: input.level ?? 'DEFAULT',
+        statusMessage: input.statusMessage,
+        metadata: input.metadata,
+      },
+      { asType: 'tool' }
+    );
+    toolObservation.end();
+  }
+
+  getRecordedTools(traceId: string): string[] {
+    return [...(this.recordedToolsByTrace.get(traceId) ?? [])];
+  }
+
   async endTurnTrace(input: EndTurnTraceInput): Promise<void> {
+    const recordedTools = this.recordedToolsByTrace.get(input.traceId) ?? [];
+    const mergedTools = Array.from(new Set([...recordedTools, ...(input.toolsCalled ?? [])]));
+    this.recordedToolsByTrace.delete(input.traceId);
+
     if (!this.processor) {
       return;
     }
@@ -111,7 +161,7 @@ export class TelemetryService {
         metadata: {
           model: input.model,
           tokens: input.usage,
-          tools_called: input.toolsCalled ?? [],
+          tools_called: mergedTools,
         },
       });
       span.end();
