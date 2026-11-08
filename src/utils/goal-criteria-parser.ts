@@ -43,6 +43,7 @@ export interface GoalsStateSnapshot {
  * Extrai o catálogo de metas e seus critérios de cobertura a partir do arquivo Markdown de metas da pesquisa.
  * Suporta os formatos v1 ("ID da ferramenta", "O que descobrir", "Evidência válida (Fato)"),
  * v2 e v3 ("ID", "Investigar", "Cobertura suficiente" / "Cobertura suficiente com/sem dificuldade").
+ * Quando o arquivo de objetivos não utiliza IDs de checklist (ex.: v4 exploratória), retorna `[]`.
  */
 export function parseGoalsMarkdown(markdown: string): ParsedGoalCriteria[] {
   if (!markdown || !markdown.trim()) {
@@ -106,6 +107,7 @@ export function parseGoalsMarkdown(markdown: string): ParsedGoalCriteria[] {
 /**
  * Constrói um snapshot completo do estado das metas da sessão cruzando as definições da pesquisa
  * com os registros persistidos em `session_goals`.
+ * Nota: uma lista de metas vazia (`total_defined_goals === 0`) não significa que os objetivos foram atendidos.
  */
 export function buildGoalsStateSnapshot(
   definitions: ParsedGoalCriteria[],
@@ -177,6 +179,15 @@ export function buildGoalsStateSnapshot(
     pending_goal_ids: pendingGoalIds,
     goals,
   };
+}
+
+/**
+ * Verifica se há metas definidas e se todas foram satisfeitas.
+ * Retorna `false` quando a lista de metas definidas é vazia (`total_defined_goals === 0`),
+ * garantindo que ausência de metas técnicas nunca seja tratada como cobertura concluída.
+ */
+export function areAllDefinedGoalsSatisfied(snapshot: GoalsStateSnapshot): boolean {
+  return snapshot.total_defined_goals > 0 && snapshot.pending_count === 0;
 }
 
 /**

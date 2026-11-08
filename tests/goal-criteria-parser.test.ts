@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { LocalFileConfigRepository } from '../src/repositories/config-repository.js';
 import {
+  areAllDefinedGoalsSatisfied,
   buildGoalsStateSnapshot,
   getGoalStateFromSnapshot,
   parseGoalsMarkdown,
@@ -58,13 +60,14 @@ describe('goal-criteria-parser', () => {
     expect(parsed[1].completion_criteria).toContain('Cobertura suficiente sem dificuldade:');
   });
 
-  it('deve construir snapshots antes e depois da atualização de uma meta', () => {
+  it('deve construir snapshots antes e depois da atualização de uma meta (compatibilidade histórica)', () => {
     const defs = parseGoalsMarkdown(sampleV1Markdown);
 
     const beforeSnapshot = buildGoalsStateSnapshot(defs, []);
     expect(beforeSnapshot.total_defined_goals).toBe(2);
     expect(beforeSnapshot.satisfied_count).toBe(0);
     expect(beforeSnapshot.pending_goal_ids).toEqual(['motivacoes-e-ocasioes', 'decisao-de-sair']);
+    expect(areAllDefinedGoalsSatisfied(beforeSnapshot)).toBe(false);
 
     const goalBefore = getGoalStateFromSnapshot(beforeSnapshot, 'motivacoes-e-ocasioes');
     expect(goalBefore.status).toBe('pending');
@@ -84,6 +87,7 @@ describe('goal-criteria-parser', () => {
     expect(afterSnapshot.satisfied_count).toBe(1);
     expect(afterSnapshot.satisfied_goal_ids).toEqual(['motivacoes-e-ocasioes']);
     expect(afterSnapshot.pending_goal_ids).toEqual(['decisao-de-sair']);
+    expect(areAllDefinedGoalsSatisfied(afterSnapshot)).toBe(false);
 
     const goalAfter = getGoalStateFromSnapshot(afterSnapshot, 'motivacoes-e-ocasioes');
     expect(goalAfter.status).toBe('satisfied');
@@ -95,5 +99,19 @@ describe('goal-criteria-parser', () => {
     expect(goalAfter.criteria?.completion_criteria).toBe(
       'Saber a ocasião real recente, companhia e expectativa prática.'
     );
+  });
+
+  it('não deve considerar objetivos atendidos quando a lista de metas é vazia (goals-mvp-v4.md)', async () => {
+    const repo = new LocalFileConfigRepository();
+    const goalsV4Markdown = await repo.getMarkdown('goals', 'goals-mvp-v4');
+    const defs = parseGoalsMarkdown(goalsV4Markdown);
+
+    expect(defs).toEqual([]);
+
+    const emptySnapshot = buildGoalsStateSnapshot(defs, []);
+    expect(emptySnapshot.total_defined_goals).toBe(0);
+    expect(emptySnapshot.satisfied_count).toBe(0);
+    expect(emptySnapshot.pending_count).toBe(0);
+    expect(areAllDefinedGoalsSatisfied(emptySnapshot)).toBe(false);
   });
 });

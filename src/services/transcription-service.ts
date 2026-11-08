@@ -21,7 +21,6 @@ export class TranscriptionService {
     this.defaultModel =
       defaultModel ||
       process.env.TRANSCRIPTION_MODEL ||
-      process.env.GEMINI_MODEL ||
       'gemini-3.1-flash-lite';
   }
 

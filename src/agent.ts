@@ -2,7 +2,7 @@ import { Gemini, LlmAgent } from '@google/adk';
 import dotenv from 'dotenv';
 import { LocalFileConfigRepository } from './repositories/config-repository';
 import { CompilePromptOptions, PromptCompiler } from './services/prompt-compiler';
-import { concludeInterviewTool, recordGoalProgressTool } from './tools/discovery-tools';
+import { concludeInterviewTool } from './tools/discovery-tools';
 
 dotenv.config();
 
@@ -16,13 +16,14 @@ export interface CreateDiscoveryAgentParams {
 }
 
 export async function createDiscoveryAgent(params?: CreateDiscoveryAgentParams): Promise<LlmAgent> {
-  const researchId = params?.researchId ?? 'research-problem-validation-v1';
+  const researchId = params?.researchId ?? 'research-problem-validation-v4';
   const modelName = params?.model ?? process.env.GEMINI_MODEL ?? 'gemini-3.1-flash-lite';
   const apiKey = getGeminiApiKey();
 
   const configRepo = new LocalFileConfigRepository();
   const compiler = new PromptCompiler(configRepo);
-  const compiledPrompt = await compiler.compile(researchId, params?.options);
+  const research = await configRepo.getResearch(researchId);
+  const compiledPrompt = await compiler.compile(research, params?.options);
 
   const model = new Gemini({
     model: modelName,
@@ -35,14 +36,14 @@ export async function createDiscoveryAgent(params?: CreateDiscoveryAgentParams):
     description:
       'Agente conversacional autônomo de Customer Discovery para o Experie, calibrado na metodologia The Mom Test.',
     instruction: compiledPrompt,
-    tools: [recordGoalProgressTool, concludeInterviewTool],
+    tools: [concludeInterviewTool],
   });
 }
 
 // Inicialização síncrona do rootAgent para integração direta com a CLI do ADK
 const configRepo = new LocalFileConfigRepository();
 const compiler = new PromptCompiler(configRepo);
-const initialPrompt = await compiler.compile('research-problem-validation-v1');
+const initialPrompt = await compiler.compile('research-problem-validation-v4');
 const apiKey = getGeminiApiKey();
 
 const rootModel = new Gemini({
@@ -56,5 +57,5 @@ export const rootAgent = new LlmAgent({
   description:
     'Agente conversacional autônomo de Customer Discovery para o Experie, calibrado na metodologia The Mom Test.',
   instruction: initialPrompt,
-  tools: [recordGoalProgressTool, concludeInterviewTool],
+  tools: [concludeInterviewTool],
 });

@@ -59,18 +59,20 @@ export const DISCOVERY_TOOL_SCHEMAS: Record<string, ToolSchemaDescriptor> = {
   conclude_interview: {
     name: 'conclude_interview',
     description:
-      'Conclui a entrevista de Customer Discovery quando as metas forem satisfeitas ou ao atingir o limite de turnos. A fala do assistente deve trazer apenas um agradecimento cordial e sincero pelos relatos.',
+      'Conclui a entrevista de Customer Discovery no mesmo turno em que enviar o agradecimento final: após a pergunta final e o tratamento da resposta, por pedido explícito da pessoa para parar ou ao atingir o limite de turnos.',
     input_schema: {
       type: 'object',
       properties: {
         status: {
           type: 'string',
           enum: ['completed', 'timed_out'],
-          description: 'Status do encerramento ("completed" ou "timed_out").',
+          description:
+            'Use "timed_out" quando o limite de turnos determinar o encerramento e "completed" nos demais casos (representa o fim da sessão, sem afirmar que todas as hipóteses foram validadas ou todos os objetivos foram cobertos).',
         },
         summary: {
           type: 'string',
-          description: 'Síntese concisa das principais descobertas.',
+          description:
+            'Síntese fiel e concisa contendo o motivo do encerramento, as evidências relevantes dos episódios, as incertezas preservadas como incertezas e os pontos pouco explorados/lacunas (evitando conclusões gerais excessivas como "ausência de dificuldades gerais relatada").',
         },
         contact_prompt_shown: {
           type: 'boolean',

@@ -43,6 +43,35 @@ describe('TranscriptionService', () => {
       Buffer.from('fake-audio-bytes').toString('base64')
     );
   });
+
+  it('deve usar gemini-3.1-flash-lite por padrão mesmo quando GEMINI_MODEL for outro modelo', async () => {
+    const previousTranscriptionModel = process.env.TRANSCRIPTION_MODEL;
+    const previousGeminiModel = process.env.GEMINI_MODEL;
+    delete process.env.TRANSCRIPTION_MODEL;
+    process.env.GEMINI_MODEL = 'gemini-3.8-flash';
+
+    try {
+      mockGenerateContent.mockResolvedValueOnce({
+        text: 'Texto transcrito com modelo lite.',
+      });
+
+      const service = new TranscriptionService('mock-api-key');
+      await service.transcribeAudio({
+        audioBuffer: Buffer.from('fake-audio-bytes'),
+        mimeType: 'audio/webm',
+      });
+
+      const callArgs = mockGenerateContent.mock.calls[0][0];
+      expect(callArgs.model).toBe('gemini-3.1-flash-lite');
+    } finally {
+      if (previousTranscriptionModel !== undefined) {
+        process.env.TRANSCRIPTION_MODEL = previousTranscriptionModel;
+      }
+      if (previousGeminiModel !== undefined) {
+        process.env.GEMINI_MODEL = previousGeminiModel;
+      }
+    }
+  });
 });
 
 describe('POST /api/transcribe HTTP handler', () => {

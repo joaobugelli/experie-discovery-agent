@@ -30,8 +30,9 @@ async function main() {
   const google = createGoogleGenerativeAI({ apiKey: geminiApiKey });
   const model = google(geminiModelName);
 
-  // 1. Resolve a campanha demo-test no Supabase
-  const campaign = await configRepo.getCampaign('demo-test');
+  // 1. Resolve a campanha no Supabase (padrão: demo-test-v3 ou argumento via CLI)
+  const campaignHash = process.argv[2] || 'demo-test-v3';
+  const campaign = await configRepo.getCampaign(campaignHash);
   const research = await configRepo.getResearch(campaign.research_id);
 
   // 2. Cria uma sessão real no Supabase

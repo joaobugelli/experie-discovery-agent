@@ -49,4 +49,39 @@ describe('PromptCompiler', () => {
     expect(promptV2).toContain('# Seu Papel');
     expect(promptV2).not.toMatch(/\{\{([a-zA-Z0-9_]+)\}\}/);
   });
+
+  it('deve compilar o System Prompt da pesquisa v3 com sucesso', async () => {
+    const promptV3 = await compiler.compile('research-problem-validation-v3', { currentTurn: 1 });
+    expect(promptV3).toContain('# 6. Dinâmica da conversa e Encerramento');
+    expect(promptV3).toContain('# Seu Papel');
+    expect(promptV3).toContain('Turno atual: 1 de no máximo 30.');
+    expect(promptV3).not.toMatch(/\{\{([a-zA-Z0-9_]+)\}\}/);
+  });
+
+  it('deve compilar o System Prompt da pesquisa v4 com aprofundamento antes do resultado, sem perguntas duplas e com fechamento em 2 etapas', async () => {
+    const promptV4Turn1 = await compiler.compile('research-problem-validation-v4', { currentTurn: 1 });
+    expect(promptV4Turn1).toContain('Turno atual: 1 de no máximo 30.');
+    expect(promptV4Turn1).toContain('## Núcleo de evidências de cada episódio explorado');
+    expect(promptV4Turn1).toContain('## Os 4 Pilares de Profundidade entre Episódios');
+    expect(promptV4Turn1).toContain('O que caracteriza profundidade (não pare no raso)');
+    expect(promptV4Turn1).toContain('Quando avançar e quando NÃO encerrar (Auto-Auditoria de Profundidade)');
+    expect(promptV4Turn1).toContain('O que vocês olharam no Instagram para decidir ir?');
+    expect(promptV4Turn1).toContain('Como vocês confirmaram que o lugar tinha acesso para sua avó?');
+    expect(promptV4Turn1).toContain('Como o benefício entrou na decisão de vocês naquele dia?');
+    expect(promptV4Turn1).toContain('O que fez você achar que a experiência foi só OK?');
+    expect(promptV4Turn1).toContain('Como foi pra você ir nesse lugar que ela escolheu?');
+    expect(promptV4Turn1).toContain('Priorize a escolha do lugar, não a escolha do prato');
+    expect(promptV4Turn1).toContain('Pra começar, me conta o que você costuma fazer pela cidade quando tem tempo livre.');
+    expect(promptV4Turn1).toContain('Nesta dinâmica, não utilize `record_goal_progress` como checklist.');
+    expect(promptV4Turn1).toContain('conclude_interview');
+    expect(promptV4Turn1).not.toMatch(/\{\{([a-zA-Z0-9_]+)\}\}/);
+
+    const promptV4Turn28 = await compiler.compile('research-problem-validation-v4', {
+      currentTurn: 28,
+      maxTurns: 30,
+    });
+    expect(promptV4Turn28).toContain('Turno atual: 28 de no máximo 30.');
+    expect(promptV4Turn28).toContain('quando faltarem duas interações para `30`');
+    expect(promptV4Turn28).toContain('O turno atual atingiu `30`');
+  });
 });
