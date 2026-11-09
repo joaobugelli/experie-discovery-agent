@@ -51,6 +51,38 @@ describe('LocalFileConfigRepository', () => {
     expect(campaignV2.research_id).toBe('research-problem-validation-v2');
   });
 
+  it('deve carregar a pesquisa v3 e campanhas v3 com sucesso', async () => {
+    const researchV3 = await repo.getResearch('research-problem-validation-v3');
+    expect(researchV3.id).toBe('research-problem-validation-v3');
+    expect(researchV3.goals).toBe('goals-mvp-v3');
+    expect(researchV3.dynamics).toBe('conversation-dynamics-v3');
+    expect(researchV3.role).toBe('role-discovery-v3');
+
+    const campaignDemoV3 = await repo.getCampaign('demo-test-v3');
+    expect(campaignDemoV3.hash_code).toBe('demo-test-v3');
+    expect(campaignDemoV3.research_id).toBe('research-problem-validation-v3');
+
+    const campaignProdV3 = await repo.getCampaign('p4v9x2m7');
+    expect(campaignProdV3.hash_code).toBe('p4v9x2m7');
+    expect(campaignProdV3.research_id).toBe('research-problem-validation-v3');
+  });
+
+  it('deve carregar a pesquisa v4 e campanha teste-v4 com sucesso', async () => {
+    const researchV4 = await repo.getResearch('research-problem-validation-v4');
+    expect(researchV4.id).toBe('research-problem-validation-v4');
+    expect(researchV4.methodology).toBe('metodologia-the-mom-test-v4');
+    expect(researchV4.persona).toBe('experie-brand-voice-v4');
+    expect(researchV4.goals).toBe('goals-mvp-v4');
+    expect(researchV4.dynamics).toBe('conversation-dynamics-v4');
+    expect(researchV4.role).toBe('role-discovery-v4');
+    expect(researchV4.hypothesis).toBe('hypotheses-mvp-v4');
+    expect(researchV4.max_turns).toBe(30);
+
+    const campaignV4 = await repo.getCampaign('teste-v4');
+    expect(campaignV4.hash_code).toBe('teste-v4');
+    expect(campaignV4.research_id).toBe('research-problem-validation-v4');
+  });
+
   it('deve lançar erro amigável se a pesquisa não existir', async () => {
     await expect(repo.getResearch('pesquisa-inexistente')).rejects.toThrow(
       /Pesquisa não encontrada/

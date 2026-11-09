@@ -1,0 +1,22 @@
+{
+  "id": "research-problem-validation-v3",
+  "title": "Pesquisa para validação do problema do Experie - V3",
+  "hypothesis": "hypotheses-mvp-v3",
+  "methodology": "metodologia-the-mom-test-v3",
+  "persona": "experie-brand-voice-v3",
+  "context": "context-mvp-v3",
+  "goals": "goals-mvp-v3",
+  "dynamics": "conversation-dynamics-v3",
+  "role": "role-discovery-v3",
+  "max_turns": 30,
+  "show_onboarding": true,
+  "onboarding_config": {
+    "title": "Ajude a construir o experie guide",
+    "description": "Estamos criando um app para ajudar você a descobrir experiências e aproveitar mais a cidade.\n\nPor enquanto, queremos ouvir suas histórias. Vamos conversar sobre como você descobre lugares e escolhe suas experiências pela cidade. Seus relatos vão ajudar nosso time a construir o app.",
+    "component_text": "Converse com a IA do experie. Você pode encerrar quando quiser."
+  },
+  "contact_capture": {
+    "enabled": true,
+    "prompt": "Quer ser um dos primeiros a conhecer o experie guide? Deixe seu contato para receber um convite de acesso antecipado."
+  }
+}

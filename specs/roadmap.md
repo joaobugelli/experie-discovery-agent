@@ -157,6 +157,22 @@ O roadmap organiza a sequência de implementação com foco **Agent-First**: cal
 - **Padronização do Título da Aba (Title Tag):** [`specs/features/2026-10-11-page-title-standardization/`](./features/2026-10-11-page-title-standardization/requirements.md) (Concluído)
   - [x] Alterar o metadado `title` raiz em `src/app/layout.tsx` para `'experie guide'`.
   - [x] Validações técnicas (typecheck, build e suíte de testes unitários).
+- **Rastreamento de Disparo de Tools e Padronização de Traces no Langfuse:** [`specs/features/2026-10-18-langfuse-tool-tracing/`](./features/2026-10-18-langfuse-tool-tracing/requirements.md) (Concluído)
+  - [x] Padronizar o nome do trace de turno no Langfuse para `'interview-turn'` (mantendo `turn_number` nos metadados).
+  - [x] Criar `TelemetryService.recordToolCall()` gerando observations filhas do tipo `tool` (`asType: 'tool'`) vinculadas ao trace ativo do turno.
+  - [x] Instrumentar `record_goal_progress` e `conclude_interview` em `/api/chat` (incluindo o fallback de texto `extractAndRecordMissedGoals` com `source: 'text_fallback'`) e preencher `metadata.tools_called`.
+  - [x] Validações técnicas (typecheck, suíte de testes unitários e build).
+- **Detalhamento de Atributos, Estado de Metas e Exportação JSON das Tools no Langfuse:** [`specs/features/2026-10-18-langfuse-tool-telemetry-details/`](./features/2026-10-18-langfuse-tool-telemetry-details/requirements.md) (Concluído)
+  - [x] Criar parser de critérios de metas (`src/utils/goal-criteria-parser.ts`) compatível com `v1`, `v2` e `v3` e construtor de snapshots antes/depois (`GoalsStateSnapshot`).
+  - [x] Enriquecer `TelemetryService` com `ToolExecutionRecord` (IDs de correlação, ordem de execução, timestamps de início/fim, status de execução, estado das metas antes/depois, motivo/decisão de conclusão) e `DISCOVERY_TOOL_SCHEMAS`.
+  - [x] Embutir `tool_executions`, `tool_schemas`, `goals_state_initial` e `goals_state_final` no trace principal do turno e nas observations filhas em `/api/chat`.
+  - [x] Criar script CLI `npm run telemetry:export` (`scripts/export-langfuse-traces.ts`) para exportação JSON estruturada de traces e observations filhas.
+  - [x] Validações técnicas (typecheck, suíte de testes unitários e build).
+- **Calibração da Suíte V3 e Metodologia The Mom Test V4 (Exploratória e Sem Controle de Metas por Tools):** [`specs/features/2026-11-03-mom-test-v4-exploratory-no-tools/`](./features/2026-11-03-mom-test-v4-exploratory-no-tools/requirements.md) (Concluído)
+  - [x] Criação e seed da suíte de pesquisa `v3` (`research-problem-validation-v3`, campanhas `demo-test-v3` e `p4v9x2m7`).
+  - [x] Revisão e integração dos 5 módulos do System Prompt `v4` (`goals-mvp-v4.md`, `hypotheses-mvp-v4.md`, `metodologia-the-mom-test-v4.md`, `experie-brand-voice-v4.md`, `conversation-dynamics-v4.md`) e alinhamento de `role-discovery-v4.md`.
+  - [x] Configuração de `research-problem-validation-v4.json`, campanha `teste-v4.json` e atualização de `scripts/seed-supabase.ts`.
+  - [x] Remoção de `record_goal_progress` das ferramentas expostas ao agente (`src/app/api/chat/route.ts` e `src/agent.ts`), proteção contra encerramento automático por metas vazias e alinhamento de `conclude_interview` aos novos critérios de conclusão (`completed` vs `timed_out` e preservação de `summary`).
 
 ---
 

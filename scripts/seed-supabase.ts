@@ -18,7 +18,7 @@ async function main() {
   const localRepo = new LocalFileConfigRepository();
   const seedGenerator = new ConfigSeedGenerator(localRepo);
 
-  console.log('📦 Carregando dados locais para seed (v1 e v2)...');
+  console.log('📦 Carregando dados locais para seed (v1, v2, v3 e v4)...');
   const seedDataV1 = await seedGenerator.generateSeed(
     'research-problem-validation-v1',
     'demo-test'
@@ -27,16 +27,36 @@ async function main() {
     'research-problem-validation-v2',
     'demo-test-v2'
   );
-  const seedDataProd = await seedGenerator.generateSeed(
+  const seedDataProdV2 = await seedGenerator.generateSeed(
     'research-problem-validation-v2',
     'k8m2p9x4'
   );
+  const seedDataV3 = await seedGenerator.generateSeed(
+    'research-problem-validation-v3',
+    'demo-test-v3'
+  );
+  const seedDataProdV3 = await seedGenerator.generateSeed(
+    'research-problem-validation-v3',
+    'p4v9x2m7'
+  );
+  const seedDataV4 = await seedGenerator.generateSeed(
+    'research-problem-validation-v4',
+    'teste-v4'
+  );
 
-  const allResearches = [...seedDataV1.researches, ...seedDataV2.researches];
+  const allResearches = [
+    ...seedDataV1.researches,
+    ...seedDataV2.researches,
+    ...seedDataV3.researches,
+    ...seedDataV4.researches,
+  ];
   const allCampaigns = [
     ...seedDataV1.campaigns,
     ...seedDataV2.campaigns,
-    ...seedDataProd.campaigns,
+    ...seedDataProdV2.campaigns,
+    ...seedDataV3.campaigns,
+    ...seedDataProdV3.campaigns,
+    ...seedDataV4.campaigns,
   ];
 
   console.log('💾 Inserindo/atualizando pesquisas...');
@@ -60,10 +80,13 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('✅ Seed executado com sucesso no Supabase Dev!');
+  console.log('✅ Seed executado com sucesso no Supabase!');
   console.log(`- V1: "${seedDataV1.researches[0].title}" -> /c/${seedDataV1.campaigns[0].hash_code}`);
   console.log(`- V2: "${seedDataV2.researches[0].title}" -> /c/${seedDataV2.campaigns[0].hash_code}`);
-  console.log(`- Prod: "${seedDataProd.researches[0].title}" -> /c/${seedDataProd.campaigns[0].hash_code}`);
+  console.log(`- Prod V2: "${seedDataProdV2.researches[0].title}" -> /c/${seedDataProdV2.campaigns[0].hash_code}`);
+  console.log(`- V3: "${seedDataV3.researches[0].title}" -> /c/${seedDataV3.campaigns[0].hash_code}`);
+  console.log(`- Prod V3: "${seedDataProdV3.researches[0].title}" -> /c/${seedDataProdV3.campaigns[0].hash_code}`);
+  console.log(`- V4: "${seedDataV4.researches[0].title}" -> /c/${seedDataV4.campaigns[0].hash_code}`);
 }
 
 main().catch((err) => {
