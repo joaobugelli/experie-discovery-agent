@@ -148,7 +148,7 @@ export async function POST(request: Request): Promise<Response> {
 
       const concludeInterviewToolDef = tool({
         description:
-          'Conclui a entrevista de Customer Discovery no mesmo turno em que enviar o agradecimento final, exclusivamente em um destes casos: (1) encerramento normal DEPOIS que a pergunta final ("Olhando para tudo isso que a gente conversou, tem mais alguma coisa importante que eu não perguntei?") já foi feita em turno anterior e a resposta da pessoa já foi tratada; (2) pedido explícito da pessoa para parar; ou (3) limite de turnos atingido.',
+          'Conclui a entrevista de Customer Discovery no mesmo turno em que enviar o agradecimento final, exclusivamente em um destes casos: (1) encerramento normal DEPOIS que a pergunta final ("Pra fechar nosso papo: pensando no seu jeito de aproveitar a cidade e escolher onde ir, tem mais algum detalhe ou dificuldade que a gente não chegou a falar?") já foi feita em turno anterior e qualquer detalhe ou dificuldade nova trazida pela pessoa já foi integralmente explorada (com exemplo concreto, como lidou e desfecho); (2) pedido explícito da pessoa para parar; ou (3) limite de turnos atingido.',
         inputSchema: z.object({
           status: z
             .enum(['completed', 'timed_out'])

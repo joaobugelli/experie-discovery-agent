@@ -102,7 +102,7 @@ describe('Discovery Tools & Interview Closing Guard', () => {
       {
         role: 'assistant' as const,
         content:
-          'Olhando para tudo isso que a gente conversou, tem mais alguma coisa importante que eu não perguntei?',
+          'Pra fechar nosso papo: pensando no seu jeito de aproveitar a cidade e escolher onde ir, tem mais algum detalhe ou dificuldade que a gente não chegou a falar?',
       },
       { role: 'user' as const, content: 'Não, acho que é só isso mesmo.' },
     ];

@@ -1,5 +1,5 @@
 export const DEFAULT_FINAL_QUESTION =
-  'Olhando para tudo isso que a gente conversou, tem mais alguma coisa importante que eu não perguntei?';
+  'Pra fechar nosso papo: pensando no seu jeito de aproveitar a cidade e escolher onde ir, tem mais algum detalhe ou dificuldade que a gente não chegou a falar?';
 
 export const DEFAULT_FAREWELL_MESSAGE =
   'Muito obrigado pelo papo e por compartilhar suas experiências com a gente! Tudo isso vai ajudar muito a construir o experie guide.';
@@ -35,7 +35,7 @@ export function hasAskedFinalQuestion(history: ConversationMessage[]): boolean {
   return history.some(
     (m) =>
       m.role === 'assistant' &&
-      /(mais alguma coisa.*n[aã]o perguntei|algo importante que eu n[aã]o perguntei|deveria ter perguntado|mais alguma coisa que gostaria de compartilhar)/i.test(
+      /(detalhe ou dificuldade que a gente n[aã]o chegou a falar|pra fechar nosso papo.*escolher onde ir|mais alguma coisa.*n[aã]o perguntei|algo importante que eu n[aã]o perguntei|deveria ter perguntado|mais alguma coisa que gostaria de compartilhar)/i.test(
         m.content
       )
   );
